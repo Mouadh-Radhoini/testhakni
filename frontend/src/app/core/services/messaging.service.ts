@@ -107,7 +107,7 @@ export class MessagingService {
     if (this.client || typeof window === 'undefined' || typeof WebSocket === 'undefined') return;
     const scheme = window.location.protocol === 'https:' ? 'wss' : 'ws';
     const client = new Client({
-      brokerURL: `${scheme}://${window.location.host}/ws`,
+      brokerURL: environment.wsUrl || `${scheme}://${window.location.host}/ws`,
       reconnectDelay: 5000,
       heartbeatIncoming: 20000,
       heartbeatOutgoing: 20000,
