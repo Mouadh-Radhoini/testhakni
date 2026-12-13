@@ -3,5 +3,5 @@
 export const environment = {
   production: true,
   apiUrl: '/api',
-  wsUrl: 'wss://RENDER_HOST/ws',
+  wsUrl: 'wss://testhakni-api.onrender.com/ws',
 };
