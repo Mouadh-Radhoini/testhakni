@@ -59,33 +59,36 @@ export class NotificationBell {
         <article class="card mb">
           <p>{{ n.message | serverText }}</p>
           <p class="muted">{{ n.createdAt | date: 'dd/MM/yyyy HH:mm' }}</p>
-          @if (link(n); as l) {
-            <a class="btn small" [routerLink]="l" (click)="opened(n)">{{ 'nt.open' | t }}</a>
-          }
-          @if (n.type === 'REPORT_ALERT') {
-            <a class="btn" [routerLink]="['/admin/reports']" [queryParams]="{ target: n.referenceId }" (click)="opened(n)">
-              {{ 'nt.seeReports' | t }}
-            </a>
-          }
-          @if (!n.readAt) {
-            <button class="btn secondary" [disabled]="state.loading()" (click)="read(n)">
-              {{ 'nt.markRead' | t }}
-            </button>
-          } @else {
-            <span>{{ 'nt.read' | t }}</span>
-          }
+          <div class="nt-actions">
+            @if (link(n); as l) {
+              <a class="btn small" [routerLink]="l" (click)="opened(n)">{{ 'nt.open' | t }}</a>
+            }
+            @if (n.type === 'REPORT_ALERT') {
+              <a class="btn small" [routerLink]="['/admin/reports']" [queryParams]="{ target: n.referenceId }" (click)="opened(n)">
+                {{ 'nt.seeReports' | t }}
+              </a>
+            }
+            @if (!n.readAt) {
+              <button class="btn secondary small" [disabled]="state.loading()" (click)="read(n)">
+                {{ 'nt.markRead' | t }}
+              </button>
+            } @else {
+              <span class="muted small">{{ 'nt.read' | t }}</span>
+            }
+          </div>
         </article>
       } @empty {
         <p>{{ 'nt.none' | t }}</p>
       }
       @if (!p.first) {
-        <button (click)="load(p.page - 1)">{{ 'search.prev' | t }}</button>
+        <button class="btn secondary small" (click)="load(p.page - 1)">{{ 'search.prev' | t }}</button>
       }
       @if (!p.last) {
-        <button (click)="load(p.page + 1)">{{ 'search.next' | t }}</button>
+        <button class="btn secondary small" (click)="load(p.page + 1)">{{ 'search.next' | t }}</button>
       }
     }
   </section>`,
+  styles: `.nt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.4rem; }`,
 })
 export class NotificationsPage implements OnInit {
   readonly state = new PageState();
