@@ -68,7 +68,8 @@ class BookingLifecycleTest extends IntegrationTest {
 
         // Le prestataire est prevenu, et le client peut ensuite laisser son avis
         assertThat(call(provider, get("/api/notifications"), 200).get("content").toString()).contains("BOOKING_COMPLETED");
-        call(customer, json(post("/api/bookings/" + booking + "/review"), Map.of("rating", 5, "comment", "Très bien")), 201);
+        // La note seule suffit : le commentaire est facultatif
+        call(customer, json(post("/api/bookings/" + booking + "/review"), Map.of("rating", 5)), 201);
         // Une prestation terminee ne s'annule plus
         setStatus(customer, booking, "CANCELLED", 409);
     }

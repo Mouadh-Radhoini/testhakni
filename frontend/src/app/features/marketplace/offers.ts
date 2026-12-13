@@ -4,14 +4,16 @@ import { Offer, offerLabels } from '../../core/marketplace.models';
 import { MarketplaceService } from '../../core/services/marketplace.service';
 import { MessagingService } from '../../core/services/messaging.service';
 import { Icon } from '../../shared/icon';
+import { FlowSteps } from './flow-steps';
 import { Feedback, PageState } from './page-state';
 import { TranslatePipe, tr } from '../../core/i18n/i18n';
 
 @Component({
-  imports: [Feedback, Icon, TranslatePipe],
+  imports: [Feedback, FlowSteps, Icon, TranslatePipe],
   styles: `.title { flex: 1; margin: 0; }`,
   template: `<section class="container">
     <h1>{{ (id() ? 'of.compareTitle' : 'nav.myOffers') | t }}</h1>
+    <app-flow-steps [current]="id() ? 3 : 2" />
     <app-feedback [state]="state" />
     @for (o of offers(); track o.id) {
       <article class="card mb">

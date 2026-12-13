@@ -48,6 +48,48 @@ class MarketplaceWorkflowTest extends IntegrationTest {
     }
 
     @Test
+    void requestMadeFromAServiceReachesItsProviderEvenOutsideHisZone() throws Exception {
+        // Cas de la demo : le service est publie a Ariana en Informatique,
+        // alors que le profil du prestataire dit Tunis / Plomberie.
+        var providerAuth = registerProvider("direct-p@test.dev");
+        String provider = token(providerAuth);
+        var service = mongoTemplate.save(ServiceOffering.builder().providerId(userId(providerAuth))
+                .title("Reparation PC").description("Depannage informatique a domicile")
+                .category(ServiceCategory.INFORMATIQUE).city("Ariana").build());
+        String customer = token(registerCustomer("direct-c@test.dev"));
+        String req = call(customer, body(post("/api/requests"), Map.of("title", "PC en panne",
+                "description", "Mon ordinateur ne demarre plus", "category", "INFORMATIQUE",
+                "city", "Ariana", "serviceId", service.getId())), 201).get("id").asText();
+
+        JsonNode open = call(provider, get("/api/providers/me/requests"), 200);
+        assertThat(open).hasSize(1);
+        assertThat(open.get(0).get("id").asText()).isEqualTo(req);
+        assertThat(open.get(0).get("direct").asBoolean()).isTrue();
+        assertThat(mongoTemplate.findAll(Notification.class)).anyMatch(n -> "REQUEST_RECEIVED".equals(n.type())
+                && userId(providerAuth).equals(n.recipientId()));
+
+        offer(provider, req);
+        JsonNode mine = call(customer, get("/api/requests/mine"), 200);
+        assertThat(mine.get(0).get("offerCount").asLong()).isEqualTo(1);
+
+        // Un autre prestataire Tunis / Plomberie ne voit pas cette demande (ni sa zone, ni son service).
+        assertThat(call(token(registerProvider("other-p@test.dev")), get("/api/providers/me/requests"), 200)).isEmpty();
+    }
+
+    @Test
+    void secondOfferOnSameRequestIsAClearConflict() throws Exception {
+        String customer = token(registerCustomer("doublon@test.dev"));
+        String req = request(customer);
+        String provider = token(registerProvider("doublon-p@test.dev"));
+        offer(provider, req);
+        assertThat(call(provider, get("/api/providers/me/requests"), 200)).isEmpty();
+        JsonNode error = call(provider, body(post("/api/requests/" + req + "/offers"), Map.of("price", 80,
+                "proposedDate", LocalDate.now().plusDays(3).toString(), "description", "Nouvelle proposition")), 409);
+        assertThat(error.get("message").asText()).isEqualTo("Vous avez déjà fait une offre pour cette demande");
+        assertThat(mongoTemplate.findAll(Offer.class)).hasSize(1);
+    }
+
+    @Test
     void concurrentDecisionsCreateOneBookingAndOneAcceptedOffer() throws Exception {
         String customer = token(registerCustomer("client@test.dev"));
         String req = request(customer);
@@ -88,7 +130,8 @@ class MarketplaceWorkflowTest extends IntegrationTest {
         assertThat(mongoTemplate.findAll(Booking.class)).isEmpty();
         assertThat(mongoTemplate.findById(req, ServiceRequest.class).getStatus()).isEqualTo(RequestStatus.OPEN);
         assertThat(mongoTemplate.findById(offerId, Offer.class).status()).isEqualTo(OfferStatus.SUBMITTED);
-        assertThat(mongoTemplate.findAll(Notification.class)).extracting(Notification::type).containsExactly("OFFER_RECEIVED");
+        assertThat(mongoTemplate.findAll(Notification.class)).extracting(Notification::type)
+                .containsExactlyInAnyOrder("REQUEST_RECEIVED", "OFFER_RECEIVED");
     }
 
     @Test

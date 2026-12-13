@@ -31,6 +31,11 @@ class BookingRepositoryAdapter implements BookingRepository {
     }
 
     @Override
+    public List<Booking> findAll() {
+        return repository.findAll();
+    }
+
+    @Override
     public Optional<Booking> findById(String id) {
         return repository.findById(id);
     }

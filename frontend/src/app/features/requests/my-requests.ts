@@ -6,11 +6,12 @@ import { errorMessage } from '../../core/api-error';
 import { REQUEST_STATUS_LABELS, RequestStatus, ServiceRequest } from '../../core/models';
 import { RequestService } from '../../core/services/request.service';
 import { TranslatePipe, tr } from '../../core/i18n/i18n';
+import { FlowSteps } from '../marketplace/flow-steps';
 
 /** Liste des demandes du client, filtrable par statut, avec annulation (REQ-02). FE-06 */
 @Component({
   selector: 'app-my-requests',
-  imports: [RouterLink, DatePipe, DecimalPipe, TranslatePipe],
+  imports: [RouterLink, DatePipe, DecimalPipe, TranslatePipe, FlowSteps],
   template: `
     <section class="container">
       <div class="row mb">
@@ -18,6 +19,8 @@ import { TranslatePipe, tr } from '../../core/i18n/i18n';
         <span class="spacer"></span>
         <a class="btn" routerLink="/requests/new">{{ 'rq.new' | t }}</a>
       </div>
+
+      <app-flow-steps [current]="1" />
 
       @if (created()) { <div class="alert success mb">{{ 'rq.sent' | t }}</div> }
       @if (error()) { <div class="alert error mb">{{ error() }}</div> }
@@ -56,7 +59,16 @@ import { TranslatePipe, tr } from '../../core/i18n/i18n';
                 · {{ 'rq.created' | t: { date: (r.createdAt | date: 'dd/MM/yyyy') } }}
               </p>
               <p class="desc">{{ r.description }}</p>
-              <a [routerLink]="['/requests', r.id, 'offers']">{{ 'rq.compare' | t }}</a>
+              <div class="row">
+                @if (r.offerCount > 0) {
+                  <a class="btn small" [routerLink]="['/requests', r.id, 'offers']">
+                    {{ 'rq.compare' | t }} ({{ r.offerCount }})
+                  </a>
+                } @else {
+                  <span class="muted small">{{ 'rq.noOffer' | t }}</span>
+                  <a class="small" [routerLink]="['/requests', r.id, 'offers']">{{ 'rq.compare' | t }}</a>
+                }
+              </div>
               @if (r.serviceId) {
                 <a class="small" [routerLink]="['/services', r.serviceId]">{{ 'rq.seeService' | t }}</a>
               }

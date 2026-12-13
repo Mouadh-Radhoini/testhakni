@@ -52,6 +52,11 @@ class OfferRepositoryAdapter implements OfferRepository {
     }
 
     @Override
+    public boolean existsByRequestIdAndProviderId(String requestId, String providerId) {
+        return repository.existsByRequestIdAndProviderId(requestId, providerId);
+    }
+
+    @Override
     public long count() {
         return repository.count();
     }

@@ -11,4 +11,6 @@ interface OfferMongoRepository extends MongoRepository<Offer, String> {
     List<Offer> findByRequestIdOrderByPriceAsc(String requestId);
 
     List<Offer> findByProviderIdOrderByCreatedAtDesc(String providerId);
+
+    boolean existsByRequestIdAndProviderId(String requestId, String providerId);
 }

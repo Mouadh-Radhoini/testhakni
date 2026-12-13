@@ -67,18 +67,27 @@
   </div>
 </section>
 
-<section class="section how">
+<section class="section how" id="how">
   <h2>{{ 'home.how' | t }}</h2>
-  <ol class="steps">
-    @for (s of steps; track s.title; let i = $index) {
-      <li class="step">
-        <span class="num">{{ i + 1 }}</span>
-        <span class="icon-tile"><app-icon [name]="s.icon" /></span>
-        <h3>{{ s.title | t }}</h3>
-        <p class="muted">{{ s.text | t }}</p>
-      </li>
+  <div class="paths">
+    @for (path of paths; track path.title) {
+      <div class="path">
+        <h3 class="path-title"><span class="icon-tile"><app-icon [name]="path.icon" /></span> {{ path.title | t }}</h3>
+        <ol class="steps">
+          @for (s of path.steps; track s.title; let i = $index) {
+            <li class="step">
+              <span class="num">{{ i + 1 }}</span>
+              <div>
+                <h4>{{ s.title | t }}</h4>
+                <p class="muted">{{ s.text | t }}</p>
+              </div>
+            </li>
+          }
+        </ol>
+        <a class="btn secondary small" [routerLink]="path.link">{{ path.cta | t }} <app-icon name="arrow" [size]="16" class="flip" /></a>
+      </div>
     }
-  </ol>
+  </div>
 </section>
 
 @if (latest().length) {

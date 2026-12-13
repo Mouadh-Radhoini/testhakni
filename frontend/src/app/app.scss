@@ -150,16 +150,23 @@ main { flex: 1; outline: none; }
 .footer-inner {
   max-width: var(--container); margin: 0 auto; padding: 3rem 1.25rem 2rem;
   display: grid; gap: 2rem; grid-template-columns: 1.6fr repeat(3, 1fr);
-  div { display: flex; flex-direction: column; gap: 0.55rem; }
+  > div, > nav { display: flex; flex-direction: column; gap: 0.55rem; }
   h4 { color: #fff; margin: 0 0 0.35rem; font-size: 0.95rem; }
   a { color: #b9c7c2; font-weight: 500; font-size: 0.92rem; &:hover { color: #fff; } }
   span { font-size: 0.92rem; }
   p { font-size: 0.92rem; max-width: 300px; margin-top: 0.5rem; }
 }
 .footer-brand .brand { color: #fff; strong { color: var(--c-accent); } .logo { color: #1d7a64; } }
+.footer-badges {
+  list-style: none; padding: 0; margin: 0.4rem 0 0; display: flex; flex-direction: column; gap: 0.45rem;
+  li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: #cfdad6; }
+  app-icon { color: var(--c-accent); }
+}
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  text-align: center; font-size: 0.84rem; padding: 1.1rem; color: #8ea19b;
+  max-width: var(--container); margin: 0 auto; padding: 1.1rem 1.25rem;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem;
+  font-size: 0.84rem; color: #8ea19b;
 }
 @media (max-width: 800px) {
   .footer-inner { grid-template-columns: 1fr 1fr; }

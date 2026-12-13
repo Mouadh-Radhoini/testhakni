@@ -4,6 +4,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
+import com.testhakni.backend.catalog.domain.model.ServiceCategory;
 import com.testhakni.backend.provider.domain.model.ProviderProfile;
 import com.testhakni.backend.provider.domain.repository.ProviderProfileRepository;
 import org.springframework.stereotype.Repository;
@@ -26,6 +27,11 @@ class ProviderProfileRepositoryAdapter implements ProviderProfileRepository {
     @Override
     public List<ProviderProfile> findByUserIdIn(Collection<String> userIds) {
         return repository.findByUserIdIn(userIds);
+    }
+
+    @Override
+    public List<ProviderProfile> findAvailableByCategory(ServiceCategory category) {
+        return repository.findByAvailableTrueAndCategoriesContaining(category);
     }
 
     @Override

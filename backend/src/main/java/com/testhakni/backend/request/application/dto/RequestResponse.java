@@ -22,12 +22,18 @@ public record RequestResponse(
         BigDecimal budget,
         RequestStatus status,
         Instant createdAt,
-        Instant updatedAt) {
+        Instant updatedAt,
+        /** Offres recues encore valables (en attente ou acceptee). */
+        long offerCount) {
 
     public static RequestResponse from(ServiceRequest r) {
+        return from(r, 0);
+    }
+
+    public static RequestResponse from(ServiceRequest r, long offerCount) {
         return new RequestResponse(r.getId(), r.getCustomerId(), r.getServiceId(), r.getTitle(),
                 r.getDescription(), r.getCategory(), r.getCategory() == null ? null : r.getCategory().getLabel(),
                 r.getCity(), r.getAddress(), r.getPreferredDate(), r.getBudget(), r.getStatus(),
-                r.getCreatedAt(), r.getUpdatedAt());
+                r.getCreatedAt(), r.getUpdatedAt(), offerCount);
     }
 }

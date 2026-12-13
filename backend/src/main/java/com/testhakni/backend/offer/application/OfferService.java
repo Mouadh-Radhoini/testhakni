@@ -2,7 +2,9 @@ package com.testhakni.backend.offer.application;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import com.testhakni.backend.booking.domain.model.Booking;
 import com.testhakni.backend.booking.domain.model.BookingStatus;
@@ -24,6 +26,7 @@ import com.testhakni.backend.request.domain.model.ServiceRequest;
 import com.testhakni.backend.request.domain.repository.ServiceRequestRepository;
 import com.testhakni.backend.shared.domain.exception.DomainException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,25 +46,54 @@ public class OfferService {
         return profiles.findByUserId(provider).orElseThrow(() -> DomainException.notFound("Profil introuvable"));
     }
 
+    static final String ALREADY_OFFERED = "Vous avez déjà fait une offre pour cette demande";
+
+    /** Ids des services de ce prestataire : une demande faite depuis l'un d'eux lui arrive toujours. */
+    private Set<String> serviceIds(String provider) {
+        var ids = new HashSet<String>();
+        services.findByProviderId(provider).forEach(s -> ids.add(s.getId()));
+        return ids;
+    }
+
     public List<OpenRequest> discover(String provider) {
         var p = profile(provider);
         if (!p.isAvailable()) return List.of();
-        return requests.findOpenMatching(p.getCategories(), p.getCity()).stream().map(OpenRequest::from).toList();
+        var mine = serviceIds(provider);
+        // Les demandes deja traitees par ce prestataire sont dans "Mes offres" : pas de doublon possible.
+        var offered = new HashSet<String>();
+        offers.findByProviderId(provider).forEach(o -> offered.add(o.requestId()));
+        return requests.findOpenMatching(p.getCategories(), p.getCity(), mine).stream()
+                .filter(r -> !offered.contains(r.getId()))
+                .map(r -> OpenRequest.from(r, r.getServiceId() != null && mine.contains(r.getServiceId()))).toList();
     }
 
     @Transactional
     public Offer submit(String provider, String id, Proposal proposal) {
         var p = profile(provider);
         if (!p.isAvailable()) throw DomainException.conflict("Profil indisponible");
+        // Une seule offre par prestataire et par demande (index request_provider_unique) : 409 explicite.
+        if (offers.existsByRequestIdAndProviderId(id, provider)) throw DomainException.conflict(ALREADY_OFFERED);
         // Every submission writes the request so acceptance and cancellation cannot miss a late offer.
-        var request = requests.touchIfOpenMatching(id, p.getCategories(), p.getCity()).orElseThrow(() -> {
+        var request = requests.touchIfOpenMatching(id, p.getCategories(), p.getCity(), serviceIds(provider)).orElseThrow(() -> {
             if (!requests.existsById(id)) return DomainException.notFound("Demande introuvable");
             return DomainException.conflict("Demande indisponible ou hors de votre zone");
         });
-        var offer = offers.insert(new Offer(null, id, provider, p.getBusinessName(), request.getTitle(), proposal.price(),
-                proposal.proposedDate(), proposal.description().trim(), OfferStatus.SUBMITTED, Instant.now()));
+        Offer offer;
+        try {
+            offer = offers.insert(new Offer(null, id, provider, p.getBusinessName(), request.getTitle(), proposal.price(),
+                    proposal.proposedDate(), proposal.description().trim(), OfferStatus.SUBMITTED, Instant.now()));
+        } catch (DuplicateKeyException e) {
+            // Double clic / deux onglets : la seconde insertion tombe sur l'index unique.
+            throw DomainException.conflict(ALREADY_OFFERED);
+        }
         notifications.send(request.getCustomerId(), "OFFER_RECEIVED", id, "Nouvelle offre pour " + request.getTitle());
         return offer;
+    }
+
+    /** Offres d'une demande encore valables (en attente ou acceptee) : affiche "N offres recues" au client. */
+    public long countValid(String requestId) {
+        return offers.findByRequestId(requestId).stream()
+                .filter(o -> o.status() == OfferStatus.SUBMITTED || o.status() == OfferStatus.ACCEPTED).count();
     }
 
     public List<Offer> mine(String provider) {

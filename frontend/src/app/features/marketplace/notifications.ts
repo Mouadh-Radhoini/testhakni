@@ -41,7 +41,7 @@ export class NotificationBell {
       this.api.noticeRevision();
       this.count.set(0);
       if (!user) return;
-      const sub = timer(0, 30000)
+      const sub = timer(0, 10000)
         .pipe(switchMap(() => this.api.unread().pipe(catchError(() => EMPTY))))
         .subscribe((count) => this.count.set(count));
       cleanup(() => sub.unsubscribe());
@@ -59,6 +59,9 @@ export class NotificationBell {
         <article class="card mb">
           <p>{{ n.message | serverText }}</p>
           <p class="muted">{{ n.createdAt | date: 'dd/MM/yyyy HH:mm' }}</p>
+          @if (link(n); as l) {
+            <a class="btn small" [routerLink]="l">{{ 'nt.open' | t }}</a>
+          }
           @if (n.type === 'REPORT_ALERT') {
             <a class="btn" [routerLink]="['/admin/reports']" [queryParams]="{ target: n.referenceId }">
               {{ 'nt.seeReports' | t }}
@@ -90,6 +93,22 @@ export class NotificationsPage implements OnInit {
   readonly list = signal<Page<Notice> | null>(null);
   ngOnInit() {
     this.load(0);
+  }
+  /** Page a ouvrir pour les etapes du parcours demande -> offre -> reservation. */
+  link(n: Notice): string[] | null {
+    switch (n.type) {
+      case 'REQUEST_RECEIVED':
+        return ['/provider/requests'];
+      case 'OFFER_RECEIVED':
+        return ['/requests', n.referenceId, 'offers'];
+      case 'OFFER_ACCEPTED':
+        return ['/bookings', n.referenceId];
+      case 'OFFER_REJECTED':
+      case 'OFFER_CANCELLED':
+        return ['/provider/offers'];
+      default:
+        return null;
+    }
   }
   load(page: number) {
     this.state.run(this.api.notices(page), (p) => this.list.set(p));

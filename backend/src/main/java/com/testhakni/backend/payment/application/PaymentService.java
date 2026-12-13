@@ -26,14 +26,33 @@ public class PaymentService {
     private final PaymentRepository payments;
     private final CheckoutGateway checkoutGateway;
     private final String configuredCurrency;
+    /** Dinars tunisiens pour 1 unite de la devise Stripe (ex. 3.4 pour l'euro). Ignore si la devise est tnd. */
+    private final BigDecimal tndPerUnit;
 
     public PaymentService(BookingRepository bookings, PaymentRepository payments,
+                          CheckoutGateway checkoutGateway, String configuredCurrency) {
+        this(bookings, payments, checkoutGateway, configuredCurrency, BigDecimal.ONE);
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public PaymentService(BookingRepository bookings, PaymentRepository payments,
                           CheckoutGateway checkoutGateway,
-                          @Value("${STRIPE_CURRENCY:tnd}") String configuredCurrency) {
+                          @Value("${STRIPE_CURRENCY:tnd}") String configuredCurrency,
+                          @Value("${STRIPE_TND_RATE:3.4}") BigDecimal tndPerUnit) {
         this.bookings = bookings;
         this.payments = payments;
         this.checkoutGateway = checkoutGateway;
         this.configuredCurrency = configuredCurrency;
+        this.tndPerUnit = tndPerUnit == null || tndPerUnit.signum() <= 0 ? BigDecimal.ONE : tndPerUnit;
+    }
+
+    /**
+     * Les prix sont en dinars. Si le compte Stripe n'accepte pas le TND (cas d'un compte hors Tunisie),
+     * on encaisse l'equivalent dans la devise configuree (STRIPE_CURRENCY), au taux STRIPE_TND_RATE.
+     */
+    BigDecimal toPaymentAmount(BigDecimal priceTnd, String currency) {
+        if ("tnd".equals(currency)) return priceTnd;
+        return priceTnd.divide(tndPerUnit, 2, RoundingMode.HALF_UP).max(new BigDecimal("0.50"));
     }
 
     public CheckoutResponse checkout(AuthenticatedUser user, String bookingId) {
@@ -47,10 +66,10 @@ public class PaymentService {
         }
 
         String currency = normalizeCurrency(configuredCurrency);
-        BigDecimal amount = booking.price();
-        if (amount == null || amount.signum() <= 0) {
+        if (booking.price() == null || booking.price().signum() <= 0) {
             throw DomainException.badRequest("Montant de réservation invalide");
         }
+        BigDecimal amount = toPaymentAmount(booking.price(), currency);
 
         var existing = payments.findByBookingId(bookingId);
         if (existing.isPresent()) {

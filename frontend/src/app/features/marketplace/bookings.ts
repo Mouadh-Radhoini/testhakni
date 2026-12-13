@@ -96,7 +96,8 @@ import { PaymentService, PaymentStatusResponse } from '../../core/services/payme
           }
           @if (auth.role() === 'CUSTOMER' && b.status === 'COMPLETED' && !b.reviewed) {
             <form class="form" [formGroup]="form" (ngSubmit)="review(b)">
-              <h2>{{ 'bk.yourReview' | t }}</h2>
+              <h2>{{ 'bk.yourReview' | t }} <span class="muted small">{{ 'auth.optional' | t }}</span></h2>
+              <p class="muted small">{{ 'bk.reviewOptional' | t }}</p>
               <label
                 >{{ 'bk.rating' | t }}<select formControlName="rating">
                   @for (n of [1, 2, 3, 4, 5]; track n) {
@@ -105,7 +106,8 @@ import { PaymentService, PaymentStatusResponse } from '../../core/services/payme
                 </select></label
               >
               <label
-                >{{ 'bk.comment' | t }}<textarea maxlength="2000" formControlName="comment"></textarea>
+                >{{ 'bk.comment' | t }} <span class="muted small">{{ 'auth.optional' | t }}</span
+                ><textarea maxlength="2000" formControlName="comment"></textarea>
               </label>
               <button class="btn" [disabled]="form.invalid || state.loading()">
                 {{ 'bk.publish' | t }}
@@ -143,7 +145,7 @@ export class BookingsPage implements OnInit {
   readonly bookings = signal<Booking[]>([]);
   readonly form = inject(FormBuilder).nonNullable.group({
     rating: [5, Validators.required],
-    comment: ['', Validators.required],
+    comment: ['', Validators.maxLength(2000)],
   });
   ngOnInit() {
     const id = this.id();

@@ -45,7 +45,7 @@ import { TranslatePipe } from '../core/i18n/i18n';
     :host { display: block; height: 100%; }
     .service {
       display: flex; flex-direction: column; gap: 0.55rem; height: 100%;
-      padding: 1.2rem; background: var(--c-surface); border: 1px solid var(--c-border);
+      padding: 1.35rem 1.4rem 1.2rem; background: var(--c-surface); border: 1px solid var(--c-border);
       border-radius: var(--radius); color: inherit; font-weight: inherit;
       transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
     }
