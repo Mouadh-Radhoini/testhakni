@@ -227,7 +227,7 @@ export const FR = {
   'err.network': "Impossible de joindre le serveur. Vérifiez votre connexion.",
   'err.unexpected': 'Une erreur inattendue est survenue.',
   'err.serverDown': 'Le serveur ne répond pas pour le moment (il est peut-être en train de démarrer). Réessayez dans un instant.',
-  'err.unavailable': 'Le paiement est indisponible : vérifiez la clé Stripe et la monnaie (STRIPE_CURRENCY) côté serveur.',
+  'err.unavailable': 'Le paiement est momentanément indisponible. Réessayez dans quelques instants.',
 
   // ------------------------------------------------------------ compte et photos
   'account.photo': 'Photo de profil',

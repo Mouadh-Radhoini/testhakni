@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Offer, offerLabels } from '../../core/marketplace.models';
@@ -9,7 +10,7 @@ import { Feedback, PageState } from './page-state';
 import { TranslatePipe, tr } from '../../core/i18n/i18n';
 
 @Component({
-  imports: [Feedback, FlowSteps, Icon, TranslatePipe],
+  imports: [DatePipe, Feedback, FlowSteps, Icon, TranslatePipe],
   styles: `.title { flex: 1; margin: 0; }`,
   template: `<section class="container">
     <h1>{{ (id() ? 'of.compareTitle' : 'nav.myOffers') | t }}</h1>
@@ -21,8 +22,8 @@ import { TranslatePipe, tr } from '../../core/i18n/i18n';
           <h2 class="title">{{ id() ? o.businessName : o.requestTitle }}</h2>
           <span class="badge" [class]="o.status">{{ ('status.offer.' + o.status) | t }}</span>
         </div>
-        <p class="muted"><strong class="price">{{ o.price }} DT</strong> · {{ 'of.proposedOn' | t: { date: o.proposedDate } }}</p>
-        <p>{{ o.description }}</p>
+        <p class="muted"><strong class="price">{{ o.price }} DT</strong> · {{ 'of.proposedOn' | t: { date: (o.proposedDate | date: 'dd/MM/yyyy') } }}</p>
+        <p dir="auto">{{ o.description }}</p>
         <div class="row">
           @if (o.status === 'SUBMITTED') {
             <button class="btn" [disabled]="state.loading()" (click)="decide(o)">

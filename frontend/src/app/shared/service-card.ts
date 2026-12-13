@@ -19,11 +19,11 @@ import { TranslatePipe } from '../core/i18n/i18n';
           <span class="badge" [class]="service().status">{{ (service().status === 'INACTIVE' ? 'card.hidden' : 'card.suspended') | t }}</span>
         }
       </div>
-      <h3>{{ service().title }}</h3>
+      <h3 dir="auto">{{ service().title }}</h3>
       @if (service().locked) {
         <p class="desc locked-text">{{ 'card.locked' | t }}</p>
       } @else {
-        <p class="desc">{{ service().description }}</p>
+        <p class="desc" dir="auto">{{ service().description }}</p>
       }
       <div class="meta">
         <span><app-icon name="pin" [size]="15" /> {{ service().city }}</span>

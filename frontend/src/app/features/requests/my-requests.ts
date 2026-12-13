@@ -45,7 +45,7 @@ import { FlowSteps } from '../marketplace/flow-steps';
           @for (r of requests(); track r.id) {
             <article class="card">
               <div class="row">
-                <strong>{{ r.title }}</strong>
+                <strong dir="auto">{{ r.title }}</strong>
                 <span class="badge" [class]="r.status">{{ statusLabel[r.status] }}</span>
                 <span class="spacer"></span>
                 @if (r.status === 'OPEN') {
@@ -58,7 +58,7 @@ import { FlowSteps } from '../marketplace/flow-steps';
                 @if (r.budget !== null) { · {{ 'rq.budget' | t: { n: (r.budget | number: '1.0-2') } }} }
                 · {{ 'rq.created' | t: { date: (r.createdAt | date: 'dd/MM/yyyy') } }}
               </p>
-              <p class="desc">{{ r.description }}</p>
+              <p class="desc" dir="auto">{{ r.description }}</p>
               <div class="row">
                 @if (r.offerCount > 0) {
                   <a class="btn small" [routerLink]="['/requests', r.id, 'offers']">

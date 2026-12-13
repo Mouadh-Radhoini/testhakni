@@ -274,7 +274,8 @@ class MarketplaceWorkflowTest extends IntegrationTest {
                 "reason","Vérification demandée")),201).get("id").asText();
         call(admin,body(patch("/api/admin/reviews/"+reviewId),Map.of("enabled",false,"reason","Avis masqué")),200);
         assertThat(call(null,get(publicReviews),200).get("count").asLong()).isZero();
-        call(admin,body(patch("/api/admin/reports/"+report),Map.of("status","RESOLVED","reason","Avis modéré")),200);
+        // Masquer l'avis a deja regle son signalement : une seconde decision est refusee
+        call(admin,body(patch("/api/admin/reports/"+report),Map.of("status","RESOLVED","reason","Avis modéré")),409);
         call(admin,body(patch("/api/admin/users/"+userId(provider)),Map.of("enabled",false,"reason","Contrôle")),200);
         call(pro,get("/api/bookings"),401);
     }

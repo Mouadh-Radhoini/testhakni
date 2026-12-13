@@ -33,7 +33,7 @@ import { LocalDatePipe } from '../../shared/local-date.pipe';
               <span class="badge">{{ ('cat.' + s.category) | t }}</span>
               @if (s.status !== 'ACTIVE') { <span class="badge" [class]="s.status">{{ s.status }}</span> }
             </div>
-            <h1 class="mt">{{ s.title }}</h1>
+            <h1 class="mt" dir="auto">{{ s.title }}</h1>
             <p class="muted meta"><app-icon name="pin" [size]="16" /> {{ s.city }} · {{ 'detail.published' | t: { date: (s.createdAt | localDate) } }}</p>
             @if (s.locked) {
               <div class="locked">
@@ -48,7 +48,7 @@ import { LocalDatePipe } from '../../shared/local-date.pipe';
                 </div>
               </div>
             } @else {
-              <p class="description">{{ s.description }}</p>
+              <p class="description" dir="auto">{{ s.description }}</p>
             }
           </article>
 

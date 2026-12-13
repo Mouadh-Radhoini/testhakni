@@ -20,7 +20,7 @@ import { TranslatePipe, tr } from '../../core/i18n/i18n';
       @for (entry of r.reviews; track entry.id) {
         <article>
           <strong>{{ entry.rating }}/5</strong>
-          @if (entry.comment) { <p>{{ entry.comment }}</p> }
+          @if (entry.comment) { <p dir="auto">{{ entry.comment }}</p> }
           @if (auth.user()) {
             <button class="btn secondary small" (click)="select('REVIEW', entry.id)">
               {{ 'rv.reportReview' | t }}

@@ -76,7 +76,7 @@ import { LocalDatePipe } from '../../shared/local-date.pipe';
               }
               @for (m of messages(); track m.id) {
                 <div class="bubble" [class.mine]="m.senderId === auth.user()?.id">
-                  <p>{{ m.body }}</p>
+                  <p dir="auto">{{ m.body }}</p>
                   <time>{{ m.sentAt | localDate: 'dd/MM HH:mm' }}</time>
                 </div>
               } @empty {

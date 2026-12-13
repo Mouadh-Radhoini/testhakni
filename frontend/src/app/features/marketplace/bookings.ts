@@ -20,7 +20,7 @@ import { PaymentService, PaymentStatusResponse } from '../../core/services/payme
     @for (b of bookings(); track b.id) {
       <article class="card mb">
         <div class="row">
-          <h2 class="grow-title">{{ b.title }}</h2>
+          <h2 class="grow-title" dir="auto">{{ b.title }}</h2>
           <span class="badge" [class]="b.status">{{ ('status.booking.' + b.status) | t }}</span>
         </div>
         <p class="muted"><strong class="price">{{ b.price }} {{ 'price.currency' | t }}</strong> · {{ 'bk.on' | t: { date: (b.proposedDate | date: 'dd/MM/yyyy') } }}</p>

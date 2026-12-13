@@ -60,10 +60,10 @@ export class NotificationBell {
           <p>{{ n.message | serverText }}</p>
           <p class="muted">{{ n.createdAt | date: 'dd/MM/yyyy HH:mm' }}</p>
           @if (link(n); as l) {
-            <a class="btn small" [routerLink]="l">{{ 'nt.open' | t }}</a>
+            <a class="btn small" [routerLink]="l" (click)="opened(n)">{{ 'nt.open' | t }}</a>
           }
           @if (n.type === 'REPORT_ALERT') {
-            <a class="btn" [routerLink]="['/admin/reports']" [queryParams]="{ target: n.referenceId }">
+            <a class="btn" [routerLink]="['/admin/reports']" [queryParams]="{ target: n.referenceId }" (click)="opened(n)">
               {{ 'nt.seeReports' | t }}
             </a>
           }
@@ -91,6 +91,7 @@ export class NotificationsPage implements OnInit {
   readonly state = new PageState();
   private readonly api = inject(MarketplaceService);
   readonly list = signal<Page<Notice> | null>(null);
+  private readonly auth = inject(AuthService);
   ngOnInit() {
     this.load(0);
   }
@@ -106,9 +107,25 @@ export class NotificationsPage implements OnInit {
       case 'OFFER_REJECTED':
       case 'OFFER_CANCELLED':
         return ['/provider/offers'];
+      case 'BOOKING_UPDATED':
+      case 'BOOKING_COMPLETED':
+      case 'PAYMENT_CONFIRMED':
+        return ['/bookings', n.referenceId];
+      case 'REVIEW_RECEIVED':
+        return ['/providers', n.recipientId];
+      case 'CONTACT_REQUEST':
+      case 'CONTACT_ACCEPTED':
+        return ['/contacts'];
+      case 'MODERATION':
+        return this.auth.role() === 'PROVIDER' ? ['/provider/services'] : null;
       default:
         return null;
     }
+  }
+  /** Ouvrir une notification la marque comme lue, sans message de confirmation. */
+  opened(n: Notice) {
+    if (n.readAt) return;
+    this.api.read(n.id).subscribe({ next: () => this.api.noticeRevision.update((i) => i + 1), error: () => {} });
   }
   load(page: number) {
     this.state.run(this.api.notices(page), (p) => this.list.set(p));

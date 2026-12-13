@@ -34,7 +34,7 @@ import { TranslatePipe, tr } from '../../core/i18n/i18n';
             <article class="card item">
               <div class="info">
                 <div class="row">
-                  <strong>{{ s.title }}</strong>
+                  <a class="title" [routerLink]="['/services', s.id]"><strong dir="auto">{{ s.title }}</strong></a>
                   <span class="badge" [class]="s.status">{{ statusLabel[s.status] }}</span>
                 </div>
                 <span class="muted small">{{ ('cat.' + s.category) | t }} · {{ s.city }} · {{ s.price | price: s.priceType! }}</span>
@@ -56,7 +56,9 @@ import { TranslatePipe, tr } from '../../core/i18n/i18n';
   `,
   styles: `
     .list { display: flex; flex-direction: column; gap: 0.75rem; }
-    .item { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; }
+    .item { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; padding: 1.1rem 1.4rem; }
+    .title { color: inherit; text-decoration: none; }
+    .title:hover { color: var(--c-primary); text-decoration: underline; }
     .info { display: flex; flex-direction: column; gap: 0.2rem; }
   `,
 })

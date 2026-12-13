@@ -220,7 +220,7 @@ export const EN: Dictionary = {
   'err.network': 'Unable to reach the server. Check your connection.',
   'err.unexpected': 'An unexpected error occurred.',
   'err.serverDown': 'The server is not responding right now (it may be starting). Please try again in a moment.',
-  'err.unavailable': 'Payment is unavailable: check the Stripe key and the currency (STRIPE_CURRENCY) on the server.',
+  'err.unavailable': 'Payment is temporarily unavailable. Please try again in a moment.',
 
   'account.photo': 'Profile photo',
   'account.photoHint': 'JPEG, PNG or WebP, 2 MB max. It reassures the people you deal with.',

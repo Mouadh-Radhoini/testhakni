@@ -42,7 +42,7 @@ import { AuthService } from '../../core/services/auth.service';
             @if (p.yearsOfExperience) { · {{ 'detail.years' | t: { n: p.yearsOfExperience } }} }
             · {{ 'provider.memberSince' | t: { date: (p.memberSince | localDate: 'MMMM yyyy') } }}
           </p>
-          @if (p.bio) { <p class="bio">{{ p.bio }}</p> }
+          @if (p.bio) { <p class="bio" dir="auto">{{ p.bio }}</p> }
           <div class="row">
             @for (c of p.categories; track c) { <span class="badge">{{ ('cat.' + c) | t }}</span> }
           </div>

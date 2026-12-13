@@ -174,8 +174,8 @@ const norm = (s: string | null | undefined) =>
             @for (r of openReports(); track r.id) {
               <li>
                 <span class="main">
-                  <strong>{{ r.title }}</strong>
-                  <span class="muted small">{{ r.details }}</span>
+                  <strong dir="auto">{{ r.title }}</strong>
+                  <span class="muted small" dir="auto">{{ r.details }}</span>
                 </span>
                 <span class="badge OPEN">{{ 'ad.rOpen' | t }}</span>
               </li>
@@ -193,7 +193,7 @@ const norm = (s: string | null | undefined) =>
             @for (b of bookings().slice(0, 5); track b.id) {
               <li>
                 <span class="main">
-                  <strong>{{ b.title }}</strong>
+                  <strong dir="auto">{{ b.title }}</strong>
                   <span class="muted small">{{ name(b.customerId) }} → {{ name(b.providerId) }} · {{ b.price | number: '1.0-3' }} DT</span>
                 </span>
                 <span class="badge" [class]="payClass(b)">{{ payLabel(b) | t }}</span>
@@ -324,7 +324,7 @@ const norm = (s: string | null | undefined) =>
           <tbody>
             @for (b of filteredBookings(); track b.id) {
               <tr>
-                <td><strong>{{ b.title }}</strong></td>
+                <td><strong dir="auto">{{ b.title }}</strong></td>
                 <td>{{ name(b.customerId) }}</td>
                 <td><a [routerLink]="['/providers', b.providerId]">{{ name(b.providerId) }}</a></td>
                 <td class="num">{{ b.price | number: '1.0-3' }} DT</td>
@@ -400,11 +400,11 @@ const norm = (s: string | null | undefined) =>
             <div class="head">
               <div class="titles">
                 @if (r.kicker) { <span class="badge accent">{{ r.kicker | t }}</span> }
-                <h2>{{ r.title }}</h2>
+                <h2 dir="auto">{{ r.title }}</h2>
               </div>
               @if (r.badge) { <span class="badge" [class]="r.badgeClass">{{ r.badge | t }}</span> }
             </div>
-            @if (r.details) { <p class="details">{{ r.details }}</p> }
+            @if (r.details) { <p class="details" dir="auto">{{ r.details }}</p> }
             @if (r.meta) { <p class="meta muted small">{{ r.meta }}</p> }
             @if (r.links?.length) {
               <p class="links">

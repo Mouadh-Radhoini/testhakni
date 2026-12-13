@@ -38,7 +38,7 @@ export const AR: Dictionary = {
   'footer.becomeProvider': 'كن مقدّم خدمة',
   'footer.manageServices': 'إدارة خدماتي',
   'footer.platform': 'testehkni',
-  'footer.project': 'مشروع ختم الدروس · تم تطويره باستعمال Angular وSpring Boot وMongoDB',
+  'footer.project': 'مشروع ختم الدروس · تم تطويره باستعمال Angular و Spring Boot و MongoDB',
   'footer.about': 'المنصّة التي تربط الأفراد بالحرفيين الموثوقين قربهم في تونس.',
   'footer.badgePay': 'دفع آمن عبر Stripe',
   'footer.badgeReviews': 'تقييمات موثّقة بعد كل خدمة',
@@ -219,7 +219,7 @@ export const AR: Dictionary = {
   'err.network': 'تعذّر الاتصال بالخادم. تحقّق من اتصالك.',
   'err.unexpected': 'حدث خطأ غير متوقع.',
   'err.serverDown': 'الخادم لا يستجيب حاليًا (ربما بصدد التشغيل). أعد المحاولة بعد قليل.',
-  'err.unavailable': 'خدمة الدفع غير متاحة: تحقق من مفتاح Stripe ومن العملة (STRIPE_CURRENCY) على الخادم.',
+  'err.unavailable': 'الدفع غير متاح مؤقتًا. يرجى المحاولة بعد لحظات.',
 
   'account.photo': 'صورة الملف الشخصي',
   'account.photoHint': 'JPEG أو PNG أو WebP، بحد أقصى 2 ميغابايت. تمنح محاوريك الثقة.',
