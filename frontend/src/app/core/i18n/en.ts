@@ -435,7 +435,7 @@ export const EN: Dictionary = {
   'pay.successTitle': 'Payment successful',
   'pay.checking': 'Checking the payment…',
   'pay.confirmed': 'Your payment has been confirmed.',
-  'pay.processing': 'Stripe is still confirming the payment. This page does not confirm the payment itself.',
+  'pay.processing': 'We are waiting for Stripe to confirm your payment. This only takes a few seconds.',
   'pay.notFound': 'Booking not found.',
   'pay.viewBooking': 'View the booking',
   'pay.cancelTitle': 'Payment cancelled',

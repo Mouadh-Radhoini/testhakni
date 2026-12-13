@@ -434,7 +434,7 @@ export const AR: Dictionary = {
   'pay.successTitle': 'تم الدفع بنجاح',
   'pay.checking': 'جارٍ التحقق من الدفع…',
   'pay.confirmed': 'تم تأكيد دفعتك.',
-  'pay.processing': 'لا يزال Stripe يؤكد الدفع. هذه الصفحة لا تؤكد الدفع بنفسها.',
+  'pay.processing': 'ننتظر تأكيد الدفع من Stripe، يستغرق ذلك بضع ثوانٍ فقط.',
   'pay.notFound': 'الحجز غير موجود.',
   'pay.viewBooking': 'عرض الحجز',
   'pay.cancelTitle': 'تم إلغاء الدفع',

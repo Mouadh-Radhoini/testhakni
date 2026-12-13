@@ -88,7 +88,8 @@ def clip(i, src, a, b, speed, title):
         run(["-loop", "1", "-t", str(b), "-i", str(CARDS / "end.png"), "-r", str(FPS),
              "-vf", "format=yuv420p", "-c:v", "libx264", "-crf", "18", str(out)])
         return out, b
-    inputs = ["-ss", str(a), "-to", str(b), "-i", str(V / f"{src}.webm")]
+    path = V / "final" / f"{src}.mp4" if src.startswith("story/") else V / f"{src}.webm"
+    inputs = ["-ss", str(a), "-to", str(b), "-i", str(path)]
     vf = f"setpts=PTS/{speed},fps={FPS},scale=1920:1080:flags=lanczos,format=yuv420p"
     if title:
         inputs += ["-loop", "1", "-i", str(CARDS / f"title-{title}.png")]
@@ -101,11 +102,12 @@ def clip(i, src, a, b, speed, title):
     return out, duration(out)
 
 
-def main():
+def main(clips=None, name="testehkni-demo"):
+    CLIPS_ = clips or CLIPS
     WORK.mkdir(parents=True, exist_ok=True)
     asyncio.run(voices())
     files, lens = [], []
-    for i, (src, a, b, speed, title, _) in enumerate(CLIPS):
+    for i, (src, a, b, speed, title, _) in enumerate(CLIPS_):
         f, d = clip(i, src, a, b, speed, title)
         files.append(f)
         lens.append(d)
@@ -129,11 +131,12 @@ def main():
     # audio : chaque phrase commence 0,35 s apres le debut de son plan
     cues, audio = [], []
     n = len(files)
-    for i, c in enumerate(CLIPS):
-        if c[5]:
-            vf = WORK / f"v{c[5]}.mp3"
-            st = starts[i] + 0.35
-            cues.append((c[5], st, st + duration(vf), vf))
+    for i, c in enumerate(CLIPS_):
+        voice = c[5]
+        for key, off in ([(voice, 0.35)] if isinstance(voice, str) else voice or []):
+            vf = WORK / f"v{key}.mp3" if key.isdigit() else V / "final" / "story" / f"s{key}.mp3"
+            st = starts[i] + off
+            cues.append((key, st, st + duration(vf), vf))
     for j in range(len(cues) - 1):
         if cues[j][2] > cues[j + 1][1] - 0.15:
             print(f"ATTENTION chevauchement voix {cues[j][0]} / {cues[j + 1][0]}: {cues[j][2]:.2f} > {cues[j + 1][1]:.2f}")
@@ -144,7 +147,7 @@ def main():
     audio.append("".join(f"[a{k}]" for k in range(len(cues))) +
                  f"amix=inputs={len(cues)}:normalize=0,volume=1.3,alimiter=limit=0.89,apad,atrim=0:{total:.3f}[aout]")
     flt = ";".join(chain + audio)
-    final = OUT / "testehkni-demo.mp4"
+    final = OUT / f"{name}.mp4"
     run([*inputs, "-filter_complex", flt, "-map", "[vout]", "-map", "[aout]",
          "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p",
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(final)])
@@ -154,7 +157,7 @@ def main():
         return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
 
     srt = [f"{k + 1}\n{ts(st)} --> {ts(en)}\n{LINES[key]}\n" for k, (key, st, en, _) in enumerate(cues)]
-    (OUT / "testehkni-demo.srt").write_text("\n".join(srt), encoding="utf-8")
+    (OUT / f"{name}.srt").write_text("\n".join(srt), encoding="utf-8")
     (WORK / "timeline.json").write_text(json.dumps({"starts": starts, "lens": lens, "total": total,
                                                     "cues": [(c[0], c[1], c[2]) for c in cues]}, indent=1))
     print(f"OK {final} {duration(final):.1f} s")

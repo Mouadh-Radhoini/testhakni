@@ -448,7 +448,7 @@ export const FR = {
   'pay.successTitle': 'Paiement réussi',
   'pay.checking': 'Vérification du paiement…',
   'pay.confirmed': 'Votre paiement a été confirmé.',
-  'pay.processing': 'Le paiement est en cours de confirmation par Stripe. Cette page ne confirme pas le paiement.',
+  'pay.processing': 'Nous attendons la confirmation de Stripe. Cela ne prend que quelques secondes.',
   'pay.notFound': 'Réservation introuvable.',
   'pay.viewBooking': 'Voir la réservation',
   'pay.cancelTitle': 'Paiement annulé',

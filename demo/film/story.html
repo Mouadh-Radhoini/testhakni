@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Scenes illustrees du film (accroche, Yasmine, Nizar, telephones, fin).
+     Rendu image par image par film/story.mjs : window.setTime(t) place chaque scene a l'instant t. -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; font-family: 'Plus Jakarta Sans', sans-serif; }
+  .scene { position: absolute; inset: 0; display: none; overflow: hidden; }
+  .scene.on { display: block; }
+  .abs { position: absolute; }
+  .tag { position: absolute; left: 96px; bottom: 96px; display: flex; align-items: center; gap: 18px; padding: 16px 34px 16px 16px;
+    border-radius: 999px; background: #0f5e4f; color: #fff; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+  .tag img { width: 64px; height: 64px; border-radius: 50%; border: 3px solid #fff; }
+  .tag b { font-size: 38px; font-weight: 800; letter-spacing: -.5px; display: block; line-height: 1.1; }
+  .tag span { font-size: 24px; font-weight: 600; opacity: .85; }
+  .bubble { position: absolute; background: #fff; color: #10231f; font-size: 40px; font-weight: 700; line-height: 1.25;
+    padding: 26px 36px; border-radius: 34px; box-shadow: 0 18px 50px rgba(0,0,0,.18); max-width: 820px; }
+  .bubble::after { content: ''; position: absolute; bottom: -22px; width: 44px; height: 44px; background: #fff; transform: rotate(45deg); border-radius: 6px; }
+  .bubble.left::after { left: 60px; } .bubble.right::after { right: 60px; }
+  /* telephones */
+  .phone { position: absolute; width: 430px; height: 884px; border-radius: 64px; background: #111; padding: 20px;
+    box-shadow: 0 40px 90px rgba(0,0,0,.35), inset 0 0 0 3px #333; }
+  .phone .screen { width: 390px; height: 844px; border-radius: 46px; overflow: hidden; background: #fff; position: relative; }
+  .phone video { width: 390px; height: 844px; display: block; }
+  .phone .notch { position: absolute; top: 30px; left: 50%; width: 120px; height: 32px; margin-left: -60px; border-radius: 20px; background: #111; z-index: 2; }
+  .who { position: absolute; display: flex; align-items: center; gap: 20px; }
+  .who img { width: 92px; height: 92px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+  .who b { display: block; font-size: 44px; font-weight: 800; color: #10231f; letter-spacing: -.5px; }
+  .who span { font-size: 28px; font-weight: 600; color: #0f5e4f; }
+</style>
+</head>
+<body>
+
+<!-- 1. Accroche -->
+<section class="scene" id="hook" style="background: radial-gradient(1200px 800px at 75% 30%, #123b33, #08171a)">
+  <svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <!-- robinet -->
+    <path d="M1310 0v170q0 40 40 40h70q40 0 40 40v40" fill="none" stroke="#8fa39d" stroke-width="44" stroke-linecap="round"/>
+    <path d="M1310 0v170q0 40 40 40h70q40 0 40 40v40" fill="none" stroke="#c9d6d2" stroke-width="26" stroke-linecap="round"/>
+    <rect x="1420" y="300" width="80" height="26" rx="10" fill="#8fa39d"/>
+    <!-- evier -->
+    <path d="M1080 700h760l-60 240q-10 40-50 40H1190q-40 0-50-40Z" fill="#dfe7e4"/>
+    <rect x="1050" y="680" width="820" height="40" rx="14" fill="#f3f6f5"/>
+    <path id="hookWater" d="M1110 760h700l-50 175q-8 30-40 30H1200q-32 0-40-30Z" fill="#3fa9e0" opacity=".55"/>
+    <g id="drops"></g>
+  </svg>
+  <div class="abs" style="left:150px;top:300px;color:#fff">
+    <div id="hClock" style="font-size:190px;font-weight:800;letter-spacing:-6px;color:#f2a33a;line-height:1">8:47 PM</div>
+    <div id="hL1" style="margin-top:50px;font-size:64px;font-weight:700">The kitchen sink is blocked.</div>
+    <div id="hL2" style="margin-top:18px;font-size:64px;font-weight:700;color:#bfe3d8">Guests arrive tomorrow.</div>
+  </div>
+</section>
+
+<!-- 2. Yasmine -->
+<section class="scene" id="yasmine" style="background:#fdf1dd">
+  <div id="yCam" class="abs" style="inset:0;transform-origin:60% 55%">
+    <svg class="abs" width="1920" height="1080" viewBox="0 0 1920 1080">
+      <rect width="1920" height="1080" fill="#fbecd2"/>
+      <!-- carrelage -->
+      <g opacity=".5" stroke="#f0d9b5" stroke-width="3">
+        <path d="M0 470h1920M0 560h1920M0 650h1920"/>
+        <path d="M120 470v270M300 470v270M480 470v270M660 470v270M840 470v270M1020 470v270M1200 470v270M1380 470v270M1560 470v270M1740 470v270"/>
+      </g>
+      <!-- fenetre de nuit -->
+      <rect x="160" y="110" width="420" height="300" rx="18" fill="#163c4a"/>
+      <circle cx="480" cy="190" r="44" fill="#fdf1dd"/><circle cx="500" cy="176" r="44" fill="#163c4a"/>
+      <circle cx="250" cy="180" r="5" fill="#fff"/><circle cx="330" cy="250" r="4" fill="#fff"/><circle cx="210" cy="320" r="4" fill="#fff"/>
+      <path d="M370 110v300M160 260h420" stroke="#fbecd2" stroke-width="16"/>
+      <rect x="160" y="110" width="420" height="300" rx="18" fill="none" stroke="#fff" stroke-width="18"/>
+      <!-- placards hauts -->
+      <rect x="700" y="80" width="560" height="250" rx="16" fill="#0f5e4f"/>
+      <path d="M980 80v250" stroke="#0a4539" stroke-width="8"/>
+      <rect x="930" y="190" width="14" height="60" rx="7" fill="#f2a33a"/><rect x="1016" y="190" width="14" height="60" rx="7" fill="#f2a33a"/>
+      <!-- plan de travail et meubles -->
+      <rect x="0" y="740" width="1920" height="340" fill="#0f5e4f"/>
+      <rect x="0" y="720" width="1920" height="40" fill="#e9d2ad"/>
+      <path d="M320 790v260M640 790v260M960 790v260M1280 790v260M1600 790v260" stroke="#0a4539" stroke-width="8"/>
+      <rect x="270" y="880" width="14" height="70" rx="7" fill="#f2a33a"/><rect x="590" y="880" width="14" height="70" rx="7" fill="#f2a33a"/>
+      <!-- evier -->
+      <path d="M380 720h460l-30 120q-6 22-30 22H440q-24 0-30-22Z" fill="#c9d6d2"/>
+      <path id="ySinkWater" d="M396 724h428l-24 92q-6 20-28 20H448q-22 0-28-20Z" fill="#3fa9e0" opacity=".6"/>
+      <path d="M610 720V540q0-50 60-50h50" fill="none" stroke="#9aa5a1" stroke-width="26" stroke-linecap="round"/>
+      <circle cx="660" cy="720" r="16" fill="#9aa5a1"/>
+      <g id="yDrops"></g>
+      <!-- flaque qui deborde -->
+      <ellipse id="yPuddle" cx="600" cy="760" rx="80" ry="10" fill="#3fa9e0" opacity=".5"/>
+    </svg>
+    <svg id="yPerson" class="abs" style="left:1050px;top:120px" width="520" height="900" viewBox="-110 0 520 900"></svg>
+  </div>
+  <div class="bubble right" id="yBubble" style="left:620px;top:150px">I need a plumber, today.<br>But who can I trust?</div>
+  <div class="tag" id="yTag"><img src="../../demo/assets/yasmine.png"><div><b>Yasmine</b><span>Customer</span></div></div>
+</section>
+
+<!-- 3. Nizar -->
+<section class="scene" id="nizar" style="background:#e3f1ed">
+  <div id="nCam" class="abs" style="inset:0;transform-origin:55% 55%">
+    <svg class="abs" width="1920" height="1080" viewBox="0 0 1920 1080">
+      <rect width="1920" height="1080" fill="#e3f1ed"/>
+      <rect x="0" y="820" width="1920" height="260" fill="#c5ddd6"/>
+      <!-- etagere a outils -->
+      <rect x="140" y="380" width="560" height="24" rx="8" fill="#0f5e4f"/>
+      <g fill="#9aa5a1">
+        <path d="M200 380v-120l-30-40h60l-30 40" stroke="#6f7c78" stroke-width="10"/>
+        <rect x="300" y="250" width="34" height="130" rx="10" fill="#f2a33a"/><rect x="290" y="230" width="54" height="40" rx="10"/>
+        <circle cx="460" cy="320" r="56" fill="none" stroke="#6f7c78" stroke-width="18"/>
+        <rect x="560" y="270" width="90" height="110" rx="12" fill="#0f5e4f"/>
+      </g>
+      <!-- calendrier -->
+      <g transform="translate(150,470)">
+        <rect width="560" height="330" rx="20" fill="#fff"/>
+        <rect width="560" height="76" rx="20" fill="#0f5e4f"/><rect y="50" width="560" height="26" fill="#0f5e4f"/>
+        <text x="30" y="52" font-family="Plus Jakarta Sans" font-size="34" font-weight="800" fill="#fff">This week</text>
+        <g font-family="Plus Jakarta Sans" font-size="22" font-weight="700" fill="#6f7c78">
+          <text x="34" y="118">MON</text><text x="140" y="118">TUE</text><text x="246" y="118">WED</text><text x="352" y="118">THU</text><text x="458" y="118">FRI</text>
+        </g>
+        <g fill="#eef3f1"><rect x="24" y="140" width="90" height="160" rx="12"/><rect x="130" y="140" width="90" height="160" rx="12"/>
+          <rect x="236" y="140" width="90" height="160" rx="12"/><rect x="342" y="140" width="90" height="160" rx="12"/><rect x="448" y="140" width="90" height="160" rx="12"/></g>
+        <rect x="236" y="160" width="90" height="40" rx="10" fill="#f2a33a" opacity=".8"/>
+        <g id="nEmpty" font-family="Plus Jakarta Sans" font-size="20" font-weight="700" fill="#9aa5a1">
+          <text x="44" y="230">free</text><text x="150" y="230">free</text><text x="362" y="230">free</text><text x="468" y="230">free</text></g>
+      </g>
+      <!-- caisse a outils -->
+      <g transform="translate(820,820)">
+        <rect x="0" y="-130" width="260" height="130" rx="18" fill="#f2a33a"/>
+        <rect x="0" y="-130" width="260" height="36" rx="18" fill="#d98b22"/>
+        <path d="M80 -130v-40h100v40" fill="none" stroke="#0a4539" stroke-width="16" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <svg id="nPerson" class="abs" style="left:1150px;top:120px" width="520" height="900" viewBox="-110 0 520 900"></svg>
+  </div>
+  <div class="bubble right" id="nBubble" style="left:760px;top:150px">I do great work.<br>I just need more clients near me.</div>
+  <div class="tag" id="nTag"><img src="../../demo/assets/nizar.png"><div><b>Nizar</b><span>Plumber · Provider</span></div></div>
+</section>
+
+<!-- 4. Les deux telephones -->
+<section class="scene" id="phones" style="background:linear-gradient(90deg,#fdf1dd 0 50%,#e3f1ed 50% 100%)">
+  <div id="pZoom" class="abs" style="inset:0">
+    <div id="pLeft" class="abs" style="left:0;top:0;width:960px;height:1080px">
+      <div class="who" style="left:265px;top:40px;width:430px;justify-content:center"><img src="../../demo/assets/yasmine.png"><div><b>Yasmine</b><span>needs a plumber</span></div></div>
+      <div class="phone" style="left:265px;top:170px;transform:scale(.95);transform-origin:50% 0"><div class="screen"><video id="vY" src="../../videos/final/story/phone-yasmine.mp4" muted preload="auto"></video></div></div>
+    </div>
+    <div id="pRight" class="abs" style="left:960px;top:0;width:960px;height:1080px">
+      <div class="who" style="left:265px;top:40px;width:430px;justify-content:center"><img src="../../demo/assets/nizar.png"><div><b>Nizar</b><span>offers his services</span></div></div>
+      <div class="phone" style="left:265px;top:170px;transform:scale(.95);transform-origin:50% 0"><div class="screen"><video id="vN" src="../../videos/final/story/phone-nizar.mp4" muted preload="auto"></video></div></div>
+    </div>
+  </div>
+  <div id="pWhite" class="abs" style="inset:0;background:#fff;opacity:0"></div>
+</section>
+
+<!-- 5. Fin -->
+<section class="scene" id="end" style="background:linear-gradient(135deg,#fdf1dd,#e3f1ed)">
+  <svg id="eY" class="abs" style="left:250px;top:150px" width="520" height="900" viewBox="-110 0 520 900"></svg>
+  <svg id="eN" class="abs" style="left:1150px;top:150px" width="520" height="900" viewBox="-110 0 520 900"></svg>
+  <div id="eCard" class="abs" style="left:660px;top:330px;width:600px;background:#fff;border-radius:34px;padding:40px 44px;box-shadow:0 24px 60px rgba(0,0,0,.15)">
+    <div style="display:flex;gap:10px" id="eStars"></div>
+    <p style="margin-top:22px;font-size:30px;font-weight:600;color:#10231f;line-height:1.35">« Intervention rapide et très propre. Je recommande ! »</p>
+    <p style="margin-top:18px;font-size:24px;font-weight:700;color:#0f5e4f">Yasmine → Nizar · 5/5</p>
+  </div>
+</section>
+
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (t0, t1, t) => { const x = clamp((t - t0) / (t1 - t0)); return x * x * (3 - 2 * x); };
+const back = (t0, t1, t) => { const x = clamp((t - t0) / (t1 - t0)); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const $ = (id) => document.getElementById(id);
+const show = (el, t0, t, dy = 30, d = .5) => { const p = ease(t0, t0 + d, t); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; };
+const pop = (el, t0, t, d = .45) => { const p = back(t0, t0 + d, t); el.style.opacity = clamp((t - t0) / .2); el.style.transform = `scale(${t < t0 ? .6 : .6 + .4 * p})`; };
+
+/* Personnage plat. mood : worried | neutral | happy. arm : 0 bras baisse, 1 telephone leve. */
+function person(o) {
+  const brows = { worried: 'M112 140l26 -10M188 130l26 10', neutral: 'M114 134h24M188 134h24', happy: 'M112 132q13 -10 26 0M188 132q13 -10 26 0' }[o.mood];
+  const mouth = { worried: '<ellipse cx="163" cy="200" rx="13" ry="10" fill="#7a3e2b"/>', neutral: '<path d="M146 200h34" stroke="#7a3e2b" stroke-width="7" stroke-linecap="round"/>',
+    happy: '<path d="M140 192q23 24 46 0" fill="none" stroke="#7a3e2b" stroke-width="8" stroke-linecap="round"/>' }[o.mood];
+  const hair = o.long
+    ? `<path d="M88 170c-12-104 30-140 76-140 50 0 88 38 76 140 6 60 0 110-18 140l-10-150c-16-34-56-52-96-46-12 40-16 90-14 196-22-26-26-90-14-140Z" fill="${o.hair}"/>`
+    : `<path d="M96 160c-8-80 34-118 68-118 46 0 82 34 72 118-10-34-32-58-72-60-40 0-58 24-68 60Z" fill="${o.hair}"/>`;
+  const beard = o.beard ? `<path d="M104 190q60 70 120 0q-4 56-60 62q-56-6-60-62Z" fill="${o.hair}" opacity=".92"/>` : '';
+  // bras droit : avant-bras qui remonte le telephone devant la poitrine (pivot au coude 258,420)
+  const fa = -172 * o.arm, ph = 172 * o.arm, look = 5 * o.arm;
+  const overalls = o.overalls ? `<path d="M118 320h92v130h-92Z" fill="${o.overalls}"/><path d="M118 320l-10-34M210 320l10-34" stroke="${o.overalls}" stroke-width="16"/>` : '';
+  return `
+  <ellipse cx="164" cy="872" rx="130" ry="16" fill="rgba(0,0,0,.12)"/>
+  <rect x="112" y="520" width="50" height="330" rx="22" fill="${o.legs}"/><rect x="168" y="520" width="50" height="330" rx="22" fill="${o.legs}"/>
+  <ellipse cx="132" cy="856" rx="44" ry="20" fill="${o.shoes}"/><ellipse cx="200" cy="856" rx="44" ry="20" fill="${o.shoes}"/>
+  <path d="M94 300q70-40 140 0l14 240H80Z" fill="${o.top}"/>${overalls}
+  <path d="M96 300q-26 10-28 60l-8 160" fill="none" stroke="${o.top}" stroke-width="40" stroke-linecap="round"/>
+  <circle cx="60" cy="530" r="22" fill="${o.skin}"/>
+  <rect x="142" y="236" width="44" height="60" rx="16" fill="${o.skin}"/>
+  <ellipse cx="164" cy="164" rx="76" ry="88" fill="${o.skin}"/>
+  ${hair}${beard}
+  <circle cx="${138 + look}" cy="${166 + look}" r="8" fill="#2b2b2b"/><circle cx="${190 + look}" cy="${166 + look}" r="8" fill="#2b2b2b"/>
+  <path d="${brows}" stroke="${o.hair}" stroke-width="7" stroke-linecap="round" fill="none"/>
+  ${mouth}
+  <path d="M236 300q22 12 22 60v60" fill="none" stroke="${o.top}" stroke-width="40" stroke-linecap="round"/>
+  <g transform="rotate(${fa} 258 420)">
+    <path d="M258 420l6 100" fill="none" stroke="${o.top}" stroke-width="38" stroke-linecap="round"/>
+    <g transform="translate(266 528) rotate(${ph})">
+      <circle r="22" fill="${o.skin}"/>
+      <g opacity="${o.arm > .05 ? 1 : 0}"><rect x="-30" y="-70" width="60" height="108" rx="11" fill="#111"/><rect x="-25" y="-64" width="50" height="92" rx="7" fill="#e3f1ed"/>
+      <rect x="-18" y="-50" width="36" height="9" rx="4" fill="#0f5e4f"/><rect x="-18" y="-34" width="26" height="7" rx="3" fill="#f2a33a"/></g>
+      <circle r="18" cx="-6" cy="10" fill="${o.skin}"/>
+    </g>
+  </g>`;
+}
+const Y = { skin: '#e8b896', hair: '#3a2418', long: true, top: '#0f5e4f', legs: '#26343a', shoes: '#f2a33a' };
+const N = { skin: '#d9a27c', hair: '#2b1d16', beard: true, top: '#f2a33a', overalls: '#0f5e4f', legs: '#0f5e4f', shoes: '#26343a' };
+
+/* gouttes de l'accroche */
+const DROP_T = [0.5, 1.7, 2.9, 4.1, 5.3, 6.5];
+$('drops').innerHTML = DROP_T.map((_, i) => `<path id="d${i}" d="M0 -26q14 18 14 30a14 14 0 0 1-28 0q0-12 14-30Z" fill="#7fd0f5"/>
+  <ellipse id="r${i}" cx="1460" cy="790" rx="10" ry="3" fill="none" stroke="#bfe9fb" stroke-width="5"/>`).join('');
+$('yDrops').innerHTML = [0, 1, 2].map((i) => `<path id="yd${i}" d="M0 -18q10 12 10 22a10 10 0 0 1-20 0q0-10 10-22Z" fill="#3fa9e0"/>`).join('');
+$('eStars').innerHTML = [0, 1, 2, 3, 4].map((i) => `<svg id="st${i}" width="64" height="64" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.8Z" fill="#f2a33a"/></svg>`).join('');
+
+const scenes = {
+  hook(t) {
+    show($('hClock'), 0.2, t, 40, .6); show($('hL1'), 1.8, t); show($('hL2'), 3.9, t);
+    DROP_T.forEach((t0, i) => {
+      const d = $('d' + i), r = $('r' + i), f = clamp((t - t0) / .45);
+      d.setAttribute('transform', `translate(1460 ${330 + f * f * 430})`); d.style.opacity = t >= t0 && f < 1 ? 1 : 0;
+      const g = clamp((t - t0 - .45) / .7);
+      r.setAttribute('rx', 10 + g * 110); r.setAttribute('ry', 3 + g * 16); r.style.opacity = t > t0 + .45 && g < 1 ? 1 - g : 0;
+    });
+    $('hookWater').setAttribute('transform', `translate(0 ${-t * 4})`);
+  },
+  yasmine(t) {
+    $('yCam').style.transform = `scale(${1 + t * .006})`;
+    const arm = ease(1.4, 2.2, t);
+    $('yPerson').innerHTML = person({ ...Y, mood: 'worried', arm });
+    $('yPerson').style.transform = `translateX(${-10 * Math.sin(t * 1.3)}px)`;
+    [0, 1, 2].forEach((i) => { const t0 = (t + i * .7) % 2.1, f = clamp(t0 / .5);
+      const d = $('yd' + i); d.setAttribute('transform', `translate(${400 + i * 8} ${724 + f * f * 60})`); d.style.opacity = f < 1 ? .9 : 0; });
+    $('yPuddle').setAttribute('rx', 80 + t * 10);
+    show($('yTag'), .3, t, 40); pop($('yBubble'), 1.2, t);
+  },
+  nizar(t) {
+    $('nCam').style.transform = `scale(${1 + t * .005})`;
+    const arm = ease(4.9, 5.7, t);
+    $('nPerson').innerHTML = person({ ...N, mood: t < 5 ? 'neutral' : 'happy', arm });
+    $('nPerson').style.transform = `translateX(${-8 * Math.sin(t * 1.1)}px)`;
+    $('nEmpty').style.opacity = .5 + .5 * Math.sin(t * 3);
+    show($('nTag'), .3, t, 40); pop($('nBubble'), 5.1, t);
+  },
+  phones(t) {
+    $('pLeft').style.opacity = ease(0, .5, t); $('pLeft').style.transform = `translateY(${(1 - ease(0, .7, t)) * 120}px)`;
+    $('pRight').style.opacity = ease(.3, .8, t) * (1 - ease(8.6, 9.2, t)); $('pRight').style.transform = `translateY(${(1 - ease(.3, 1, t)) * 120}px)`;
+    // zoom sur l'ecran de Yasmine puis fondu blanc
+    const z = ease(8.6, 10.4, t); const ox = 480, oy = 590;
+    $('pZoom').style.transformOrigin = `${ox}px ${oy}px`;
+    $('pZoom').style.transform = `translate(${(960 - ox) * z}px, ${(540 - oy) * z}px) scale(${1 + z * 2.2})`;
+    $('pWhite').style.opacity = ease(9.8, 10.6, t);
+  },
+  end(t) {
+    $('eY').innerHTML = person({ ...Y, mood: 'happy', arm: 0 });
+    $('eN').innerHTML = person({ ...N, mood: 'happy', arm: 0 });
+    $('eY').style.transform = `translateY(${(1 - ease(0, .8, t)) * 60}px)`; $('eY').style.opacity = ease(0, .6, t);
+    $('eN').style.transform = `translateY(${(1 - ease(.2, 1, t)) * 60}px)`; $('eN').style.opacity = ease(.2, .8, t);
+    show($('eCard'), .8, t, 40, .6);
+    [0, 1, 2, 3, 4].forEach((i) => pop($('st' + i), 1.6 + i * .25, t));
+  },
+};
+
+const scene = new URLSearchParams(location.search).get('scene') || 'hook';
+$(scene).classList.add('on');
+const videos = { phones: [['vY', -1.5], ['vN', -1.5]] };
+window.ready = Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => {})),
+  ...[...document.querySelectorAll('video')].map((v) => new Promise((r) => (v.readyState >= 2 ? r() : (v.onloadeddata = r))))]);
+window.setTime = async (t) => {
+  scenes[scene](t);
+  for (const [id, start] of videos[scene] || []) {
+    const v = $(id), want = clamp(t - start, 0, v.duration - .05);
+    if (Math.abs(v.currentTime - want) > .001) { v.currentTime = want; await new Promise((r) => (v.onseeked = r)); }
+  }
+};
+</script>
+</body>
+</html>
