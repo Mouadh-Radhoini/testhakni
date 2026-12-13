@@ -102,7 +102,7 @@ public class BookingService {
         if (!booking.customerId().equals(user.id())) throw DomainException.forbidden("Avis réservé au client");
         if (booking.status() != BookingStatus.COMPLETED) throw DomainException.conflict("Fin de prestation non confirmée");
         var review = reviews.insert(new Review(null, id, booking.providerId(), booking.serviceId(), feedback.rating(),
-                feedback.comment().trim(), false, Instant.now()));
+                com.testhakni.backend.shared.domain.Text.trimToNull(feedback.comment()), false, Instant.now()));
         bookings.markReviewed(id);
         notifications.send(booking.providerId(), "REVIEW_RECEIVED", review.id(), "Vous avez reçu un avis");
         return review;

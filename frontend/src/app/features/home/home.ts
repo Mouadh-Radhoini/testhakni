@@ -43,10 +43,24 @@ export class Home implements OnInit {
   protected query = '';
   protected city = '';
 
-  protected readonly steps = [
-    { icon: 'chat', title: 'home.step1Title', text: 'home.step1' },
-    { icon: 'inbox', title: 'home.step2Title', text: 'home.step2' },
-    { icon: 'star', title: 'home.step3Title', text: 'home.step3' },
+  /** Parcours en 3 etapes, cote client et cote prestataire (demande -> offre -> acceptation). */
+  protected readonly paths = [
+    {
+      icon: 'search', title: 'home.forCustomers', cta: 'home.forCustomersCta', link: '/requests/new',
+      steps: [
+        { title: 'home.step1Title', text: 'home.step1' },
+        { title: 'home.step2Title', text: 'home.step2' },
+        { title: 'home.step3Title', text: 'home.step3' },
+      ],
+    },
+    {
+      icon: 'briefcase', title: 'home.forProviders', cta: 'home.forProvidersCta', link: '/register/provider',
+      steps: [
+        { title: 'home.pstep1Title', text: 'home.pstep1' },
+        { title: 'home.pstep2Title', text: 'home.pstep2' },
+        { title: 'home.pstep3Title', text: 'home.pstep3' },
+      ],
+    },
   ] as const;
 
   ngOnInit(): void {

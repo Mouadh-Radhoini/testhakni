@@ -2,19 +2,30 @@ package com.testhakni.backend.payment.application;
 
 import java.time.Instant;
 
+import com.testhakni.backend.booking.domain.model.Booking;
 import com.testhakni.backend.booking.domain.repository.BookingRepository;
+import com.testhakni.backend.notification.application.NotificationService;
 import com.testhakni.backend.payment.domain.model.Payment;
 import com.testhakni.backend.payment.domain.repository.PaymentRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
 public class PaymentWebhookService {
     private final PaymentRepository payments;
     private final BookingRepository bookings;
+    private final NotificationService notifications;
 
     public PaymentWebhookService(PaymentRepository payments, BookingRepository bookings) {
+        this(payments, bookings, null);
+    }
+
+    @Autowired
+    public PaymentWebhookService(PaymentRepository payments, BookingRepository bookings,
+                                 NotificationService notifications) {
         this.payments = payments;
         this.bookings = bookings;
+        this.notifications = notifications;
     }
 
     public boolean completed(CheckoutSessionEvent event) {
@@ -65,7 +76,8 @@ public class PaymentWebhookService {
                 || !event.currency().equalsIgnoreCase(payment.currency())) {
             return false;
         }
-        if (bookings.findById(payment.bookingId()).isEmpty()) {
+        var booking = bookings.findById(payment.bookingId()).orElse(null);
+        if (booking == null) {
             return false;
         }
         if (type == PaymentEventType.ASYNC_FAILURE) {
@@ -73,12 +85,27 @@ public class PaymentWebhookService {
         }
         if (payments.markPaidByCheckoutSession(event.sessionId(),
                 event.paymentIntentId(), Instant.now())) {
+            notifyPaid(booking);
             return true;
         }
         return payments.findByCheckoutSessionId(event.sessionId())
                 .map(Payment::status)
                 .map(status -> status.name().equals("PAID"))
                 .orElse(false);
+    }
+
+    /** Cloche : le client et le prestataire voient que le paiement est confirme (une seule fois). */
+    private void notifyPaid(Booking booking) {
+        if (notifications == null) {
+            return;
+        }
+        try {
+            String message = "Paiement confirmé : " + booking.title();
+            notifications.send(booking.customerId(), "PAYMENT_CONFIRMED", booking.id(), message);
+            notifications.send(booking.providerId(), "PAYMENT_CONFIRMED", booking.id(), message);
+        } catch (RuntimeException ignored) {
+            // Le paiement est enregistre : une notification manquee ne doit pas faire rejouer le webhook
+        }
     }
 
     private Payment findPayment(CheckoutSessionEvent event) {

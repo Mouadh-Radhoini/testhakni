@@ -75,6 +75,7 @@ export const routes: Routes = [
   { path: 'admin/users', canActivate: [roleGuard('ADMIN')], data: {section:'users'}, title: 'Administration' + T, loadComponent: () => import('./features/marketplace/admin').then(m => m.AdminPage) },
   { path: 'admin/services', canActivate: [roleGuard('ADMIN')], data: {section:'services'}, title: 'Administration' + T, loadComponent: () => import('./features/marketplace/admin').then(m => m.AdminPage) },
   { path: 'admin/reviews', canActivate: [roleGuard('ADMIN')], data: {section:'reviews'}, title: 'Administration' + T, loadComponent: () => import('./features/marketplace/admin').then(m => m.AdminPage) },
+  { path: 'admin/bookings', canActivate: [roleGuard('ADMIN')], data: {section:'bookings'}, title: 'Administration' + T, loadComponent: () => import('./features/marketplace/admin').then(m => m.AdminPage) },
   { path: 'admin/reports', canActivate: [roleGuard('ADMIN')], data: {section:'reports'}, title: 'Administration' + T, loadComponent: () => import('./features/marketplace/admin').then(m => m.AdminPage) },
 
   // Espace prestataire (FE-04 / FE-05)

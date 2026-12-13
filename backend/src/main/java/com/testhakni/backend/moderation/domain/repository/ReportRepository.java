@@ -23,4 +23,7 @@ public interface ReportRepository {
 
     /** Decision atomique : false si le signalement n'est plus OPEN. */
     boolean resolveIfOpen(String id, ReportStatus status, String moderatorId, String decision);
+
+    /** Clot d'un coup tous les signalements encore ouverts d'un contenu ; renvoie leur nombre. */
+    long resolveOpenForTarget(ContentType type, String targetId, String moderatorId, String decision);
 }

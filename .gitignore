@@ -3,3 +3,5 @@
 .env
 .DS_Store
 Thumbs.db
+demo/node_modules/
+videos/

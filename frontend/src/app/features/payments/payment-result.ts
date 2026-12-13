@@ -1,4 +1,5 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { errorMessage } from '../../core/api-error';
 import { PaymentService, PaymentStatusResponse } from '../../core/services/payment.service';
@@ -27,6 +28,7 @@ import { TranslatePipe, tr } from '../../core/i18n/i18n';
 export class PaymentSuccessPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly payments = inject(PaymentService);
+  private readonly destroy = inject(DestroyRef);
   protected readonly loading = signal(true);
   protected readonly error = signal('');
   protected readonly payment = signal<PaymentStatusResponse | null>(null);
@@ -40,16 +42,31 @@ export class PaymentSuccessPage implements OnInit {
       this.error.set(tr('pay.notFound'));
       return;
     }
-    this.payments.status(bookingId).subscribe({
-      next: (payment) => {
-        this.payment.set(payment);
-        this.loading.set(false);
-      },
-      error: (err) => {
-        this.error.set(errorMessage(err));
-        this.loading.set(false);
-      },
-    });
+    this.check(bookingId, 0);
+  }
+
+  /**
+   * Le webhook Stripe peut arriver quelques secondes apres le retour sur cette page :
+   * on revérifie toutes les 2 s (15 fois au plus) tant que le paiement est en attente.
+   */
+  private check(bookingId: string, attempt: number): void {
+    this.payments
+      .status(bookingId)
+      .pipe(takeUntilDestroyed(this.destroy))
+      .subscribe({
+        next: (payment) => {
+          this.payment.set(payment);
+          this.loading.set(false);
+          if (payment.status === 'PENDING' && attempt < 15) {
+            const id = setTimeout(() => this.check(bookingId, attempt + 1), 2000);
+            this.destroy.onDestroy(() => clearTimeout(id));
+          }
+        },
+        error: (err) => {
+          this.error.set(errorMessage(err));
+          this.loading.set(false);
+        },
+      });
   }
 }
 

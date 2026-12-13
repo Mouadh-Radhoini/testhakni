@@ -22,5 +22,8 @@ public interface OfferRepository {
     /** Transition atomique depuis SUBMITTED : false si l'offre a deja ete traitee. */
     boolean changeStatusIfSubmitted(String id, OfferStatus target);
 
+    /** Vrai si ce prestataire a deja fait une offre sur cette demande (index unique requestId+providerId). */
+    boolean existsByRequestIdAndProviderId(String requestId, String providerId);
+
     long count();
 }

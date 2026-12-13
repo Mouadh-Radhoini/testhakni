@@ -9,6 +9,9 @@ import com.testhakni.backend.payment.domain.model.PaymentStatus;
 public interface PaymentRepository {
     Optional<Payment> findByBookingId(String bookingId);
 
+    /** Tous les paiements (vue d'administration). */
+    java.util.List<Payment> findAll();
+
     Optional<Payment> findByCheckoutSessionId(String checkoutSessionId);
 
     Optional<Payment> findById(String paymentId);

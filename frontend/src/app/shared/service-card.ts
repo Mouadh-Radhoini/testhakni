@@ -19,11 +19,11 @@ import { TranslatePipe } from '../core/i18n/i18n';
           <span class="badge" [class]="service().status">{{ (service().status === 'INACTIVE' ? 'card.hidden' : 'card.suspended') | t }}</span>
         }
       </div>
-      <h3>{{ service().title }}</h3>
+      <h3 dir="auto">{{ service().title }}</h3>
       @if (service().locked) {
         <p class="desc locked-text">{{ 'card.locked' | t }}</p>
       } @else {
-        <p class="desc">{{ service().description }}</p>
+        <p class="desc" dir="auto">{{ service().description }}</p>
       }
       <div class="meta">
         <span><app-icon name="pin" [size]="15" /> {{ service().city }}</span>
@@ -45,7 +45,7 @@ import { TranslatePipe } from '../core/i18n/i18n';
     :host { display: block; height: 100%; }
     .service {
       display: flex; flex-direction: column; gap: 0.55rem; height: 100%;
-      padding: 1.2rem; background: var(--c-surface); border: 1px solid var(--c-border);
+      padding: 1.35rem 1.4rem 1.2rem; background: var(--c-surface); border: 1px solid var(--c-border);
       border-radius: var(--radius); color: inherit; font-weight: inherit;
       transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
     }

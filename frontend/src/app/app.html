@@ -4,8 +4,9 @@
   <nav class="nav" [class.many]="auth.role() === 'PROVIDER'" [attr.aria-label]="'nav.main' | t">
     <a routerLink="/" class="brand" [attr.aria-label]="'nav.home' | t">
       <span class="logo" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="34" height="34"><rect width="32" height="32" rx="9" fill="currentColor"/>
-          <path d="M9 17.5 16 11l7 6.5V24h-4.5v-4h-5v4H9z" fill="#fff"/><circle cx="23" cy="9" r="3" fill="#f2a33a"/></svg>
+        <svg viewBox="0 0 64 64" width="36" height="36"><defs><clipPath id="logo-clip-top"><path d="M12 10h22a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H18l-8 7v-7.6A8 8 0 0 1 4 32V18a8 8 0 0 1 8-8Z"/></clipPath></defs>
+            <path d="M12 10h22a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H18l-8 7v-7.6A8 8 0 0 1 4 32V18a8 8 0 0 1 8-8Z" fill="currentColor"/><path d="M30 22h22a8 8 0 0 1 8 8v14a8 8 0 0 1-6 7.7V59l-8-7H30a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8Z" fill="#f2a33a"/>
+            <path clip-path="url(#logo-clip-top)" d="M30 22h22a8 8 0 0 1 8 8v14a8 8 0 0 1-6 7.7V59l-8-7H30a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8Z" fill="#0a4539"/><path d="M26 33l6-5.5 6 5.5v6.5H26Z" fill="#fff"/></svg>
       </span>
       <span class="wordmark">teste<strong>hkni</strong></span>
     </a>
@@ -138,31 +139,48 @@
     <div class="footer-brand">
       <a routerLink="/" class="brand">
         <span class="logo" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="9" fill="currentColor"/>
-            <path d="M9 17.5 16 11l7 6.5V24h-4.5v-4h-5v4H9z" fill="#fff"/><circle cx="23" cy="9" r="3" fill="#f2a33a"/></svg>
+          <svg viewBox="0 0 64 64" width="32" height="32"><defs><clipPath id="logo-clip-foot"><path d="M12 10h22a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H18l-8 7v-7.6A8 8 0 0 1 4 32V18a8 8 0 0 1 8-8Z"/></clipPath></defs>
+            <path d="M12 10h22a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H18l-8 7v-7.6A8 8 0 0 1 4 32V18a8 8 0 0 1 8-8Z" fill="currentColor"/><path d="M30 22h22a8 8 0 0 1 8 8v14a8 8 0 0 1-6 7.7V59l-8-7H30a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8Z" fill="#f2a33a"/>
+            <path clip-path="url(#logo-clip-foot)" d="M30 22h22a8 8 0 0 1 8 8v14a8 8 0 0 1-6 7.7V59l-8-7H30a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8Z" fill="#0a4539"/><path d="M26 33l6-5.5 6 5.5v6.5H26Z" fill="#fff"/></svg>
         </span>
         <span class="wordmark">teste<strong>hkni</strong></span>
       </a>
-      <p>{{ 'brand.tagline' | t }}</p>
+      <p>{{ 'footer.about' | t }}</p>
+      <ul class="footer-badges">
+        <li><app-icon name="shield" [size]="16" /> {{ 'footer.badgePay' | t }}</li>
+        <li><app-icon name="star" [size]="16" /> {{ 'footer.badgeReviews' | t }}</li>
+        <li><app-icon name="check" [size]="16" /> {{ 'footer.badgeModeration' | t }}</li>
+      </ul>
     </div>
-    <div>
+    <nav [attr.aria-label]="'footer.clients' | t">
       <h4>{{ 'footer.clients' | t }}</h4>
       <a routerLink="/services">{{ 'nav.find' | t }}</a>
-      <a routerLink="/register/customer">{{ 'footer.createCustomer' | t }}</a>
       <a routerLink="/requests/new">{{ 'footer.postRequest' | t }}</a>
-    </div>
-    <div>
+      @if (!auth.isLoggedIn()) {
+        <a routerLink="/register/customer">{{ 'footer.createCustomer' | t }}</a>
+      }
+    </nav>
+    <nav [attr.aria-label]="'footer.providers' | t">
       <h4>{{ 'footer.providers' | t }}</h4>
-      <a routerLink="/register/provider">{{ 'footer.becomeProvider' | t }}</a>
+      @if (!auth.isLoggedIn()) {
+        <a routerLink="/register/provider">{{ 'footer.becomeProvider' | t }}</a>
+      }
       <a routerLink="/provider/requests">{{ 'nav.openRequests' | t }}</a>
       <a routerLink="/provider/services">{{ 'footer.manageServices' | t }}</a>
-    </div>
-    <div>
+    </nav>
+    <nav [attr.aria-label]="'footer.platform' | t">
       <h4>{{ 'footer.platform' | t }}</h4>
-      <span>{{ 'footer.jwt' | t }}</span>
-      <span>{{ 'footer.reviews' | t }}</span>
-      <span>{{ 'footer.moderation' | t }}</span>
-    </div>
+      <a routerLink="/" fragment="how">{{ 'footer.how' | t }}</a>
+      <a routerLink="/services">{{ 'footer.categories' | t }}</a>
+      @if (auth.role() === 'ADMIN') {
+        <a routerLink="/admin/dashboard">{{ 'nav.admin' | t }}</a>
+      } @else if (!auth.isLoggedIn()) {
+        <a routerLink="/login">{{ 'footer.signIn' | t }}</a>
+      }
+    </nav>
   </div>
-  <div class="footer-bottom">© {{ year }} testehkni — {{ 'footer.project' | t }}</div>
+  <div class="footer-bottom">
+    <span>© {{ year }} testehkni. {{ 'footer.rights' | t }}</span>
+    <span>{{ 'footer.project' | t }}</span>
+  </div>
 </footer>

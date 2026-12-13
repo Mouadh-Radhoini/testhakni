@@ -39,6 +39,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AdminController {
     private final AdminService admin;
     private final ServiceOfferingService catalogue;
+    private final com.testhakni.backend.moderation.application.AdminBookingService adminBookings;
 
     @Operation(summary = "Admin · statistiques de la plateforme")
     @GetMapping("/admin/dashboard")
@@ -63,6 +64,12 @@ public class AdminController {
     @Operation(summary = "Admin · consulter les services")
     @GetMapping("/admin/services")
     public List<ServiceResponse> services() { return catalogue.listAll(); }
+
+    @Operation(summary = "Admin · reservations et paiements")
+    @GetMapping("/admin/bookings")
+    public List<com.testhakni.backend.moderation.application.AdminBookingService.AdminBooking> bookings() {
+        return adminBookings.list();
+    }
 
     @Operation(summary = "Admin · consulter les avis")
     @GetMapping("/admin/reviews")

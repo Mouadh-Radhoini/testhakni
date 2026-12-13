@@ -9,6 +9,8 @@ export interface OpenRequest {
   city: string;
   budget: number | null;
   preferredDate: string | null;
+  /** Demande faite depuis un des services de ce prestataire. */
+  direct: boolean;
 }
 export interface Proposal {
   price: number;
@@ -43,7 +45,7 @@ export interface Booking {
 export interface ReviewEntry {
   id: string;
   rating: number;
-  comment: string;
+  comment: string | null;
   createdAt: string;
 }
 export interface Review extends ReviewEntry {

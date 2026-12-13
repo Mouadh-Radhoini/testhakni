@@ -22,6 +22,11 @@ public class PaymentRepositoryAdapter implements PaymentRepository {
     }
 
     @Override
+    public java.util.List<Payment> findAll() {
+        return mongo.findAll(Payment.class);
+    }
+
+    @Override
     public Optional<Payment> findByBookingId(String bookingId) {
         return Optional.ofNullable(mongo.findOne(
                 Query.query(Criteria.where("bookingId").is(bookingId)), Payment.class));

@@ -60,6 +60,14 @@ class ModerationRepositoryAdapter implements ReportRepository, ModerationActionR
     }
 
     @Override
+    public long resolveOpenForTarget(ContentType type, String targetId, String moderatorId, String decision) {
+        var query = Query.query(Criteria.where("targetType").is(type).and("targetId").is(targetId)
+                .and("status").is(ReportStatus.OPEN));
+        return mongo.updateMulti(query, Update.update("status", ReportStatus.RESOLVED)
+                .set("moderatorId", moderatorId).set("decision", decision), Report.class).getModifiedCount();
+    }
+
+    @Override
     public ModerationAction insert(ModerationAction action) {
         return mongo.insert(action);
     }

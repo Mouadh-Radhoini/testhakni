@@ -18,6 +18,10 @@ export function errorMessage(err: unknown): string {
     if (body?.message) {
       return serverMessage(body.message);
     }
+    // Pas de reponse de l'API (serveur arrete ou en train de redemarrer derriere le proxy)
+    if (err.status === 502 || err.status === 504 || err.status === 500) {
+      return tr('err.serverDown');
+    }
   }
   return tr('err.unexpected');
 }

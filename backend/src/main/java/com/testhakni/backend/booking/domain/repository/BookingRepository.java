@@ -34,5 +34,8 @@ public interface BookingRepository {
 
     void markReviewed(String id);
 
+    /** Toutes les reservations (vue d'administration). */
+    List<Booking> findAll();
+
     long count();
 }

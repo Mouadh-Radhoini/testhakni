@@ -43,6 +43,10 @@ describe('Marketplace pages', () => {
     http
       .expectOne('/api/bookings/foreign')
       .flush({ message: 'Réservation privée' }, { status: 403, statusText: 'Forbidden' });
+    // L'etat du paiement est demande en parallele : il est refuse lui aussi
+    http
+      .match('/api/payments/bookings/foreign')
+      .forEach((r) => r.flush({ message: 'Réservation privée' }, { status: 403, statusText: 'Forbidden' }));
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('[role=alert]').textContent).toContain(
       'Réservation privée',

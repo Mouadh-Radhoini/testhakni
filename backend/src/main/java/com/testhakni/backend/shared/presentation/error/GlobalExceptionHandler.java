@@ -142,6 +142,11 @@ public class GlobalExceptionHandler {
             if (cause instanceof com.mongodb.MongoException mongo && mongo.hasErrorLabel("TransientTransactionError")) {
                 return build(HttpStatus.CONFLICT, "Modification concurrente, actualisez la page", req);
             }
+            // Cle dupliquee enveloppee (ex. dans une transaction) : c'est un conflit, pas une erreur serveur
+            if (cause instanceof DuplicateKeyException || cause instanceof com.mongodb.DuplicateKeyException
+                    || (cause instanceof com.mongodb.MongoServerException server && server.getCode() == 11000)) {
+                return build(HttpStatus.CONFLICT, "Cette ressource existe deja", req);
+            }
         }
         log.error("Erreur interne : méthode={} exception={}", req.getMethod(), ex.getClass().getSimpleName());
         return build(HttpStatus.INTERNAL_SERVER_ERROR, "Erreur interne du serveur", req);

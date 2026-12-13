@@ -4,6 +4,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
+import com.testhakni.backend.catalog.domain.model.ServiceCategory;
 import com.testhakni.backend.provider.domain.model.ProviderProfile;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
@@ -13,4 +14,6 @@ interface ProviderProfileMongoRepository extends MongoRepository<ProviderProfile
     Optional<ProviderProfile> findByUserId(String userId);
 
     List<ProviderProfile> findByUserIdIn(Collection<String> userIds);
+
+    List<ProviderProfile> findByAvailableTrueAndCategoriesContaining(ServiceCategory category);
 }

@@ -53,6 +53,7 @@ const EXACT: Record<string, [string, string]> = {
   'Prestataire introuvable': ['Provider not found', 'مقدّم الخدمة غير موجود'],
   'Offre introuvable': ['Offer not found', 'العرض غير موجود'],
   'Offre privée': ['Private offer', 'عرض خاص'],
+  'Vous avez déjà fait une offre pour cette demande': ['You have already made an offer for this request', 'لقد قدّمت عرضًا لهذا الطلب مسبقًا'],
   'Offre déjà traitée': ['Offer already processed', 'تمت معالجة العرض مسبقًا'],
   'Offre expirée ou prestataire suspendu': ['Offer expired or provider suspended', 'العرض منتهٍ أو مقدّم الخدمة معلّق'],
   'Réservation introuvable': ['Booking not found', 'الحجز غير موجود'],
@@ -133,6 +134,8 @@ const EXACT: Record<string, [string, string]> = {
 /** Messages dont la fin est variable (titre, motif...) : prefixe francais -> prefixes traduits. */
 const PREFIXES: [string, string, string][] = [
   ['Nouvelle offre pour ', 'New offer for ', 'عرض جديد على '],
+  ['Nouvelle demande : ', 'New request: ', 'طلب جديد: '],
+  ['Paiement confirmé : ', 'Payment confirmed: ', 'تم تأكيد الدفع: '],
   ['Décision de modération : ', 'Moderation decision: ', 'قرار الإشراف: '],
   ['Réservation mise à jour : ', 'Booking updated: ', 'تم تحديث الحجز: '],
   ['Le client a confirmé la fin de la prestation : ', 'The customer confirmed the job is done: ', 'أكّد الحريف انتهاء الخدمة: '],

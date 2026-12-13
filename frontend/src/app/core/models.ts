@@ -150,6 +150,8 @@ export interface ServiceRequest {
   budget: number | null;
   status: RequestStatus;
   createdAt: string;
+  /** Offres recues encore valables (en attente ou acceptee). */
+  offerCount: number;
 }
 
 /** Format d'erreur unique renvoye par l'API (ApiError cote Java). */

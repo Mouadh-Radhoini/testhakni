@@ -23,15 +23,21 @@ public interface ServiceRequestRepository {
     /** Du plus recent au plus ancien. */
     List<ServiceRequest> findByCustomerIdAndStatus(String customerId, RequestStatus status);
 
-    /** Demandes OPEN d'une des categories, dans la ville (insensible a la casse), plus recentes d'abord. */
-    List<ServiceRequest> findOpenMatching(Collection<ServiceCategory> categories, String city);
+    /**
+     * Demandes OPEN visibles par un prestataire, plus recentes d'abord :
+     * celles d'une de ses categories dans sa ville (insensible a la casse),
+     * et toutes celles faites depuis un de ses services (serviceIds), quelles que soient la categorie et la ville.
+     */
+    List<ServiceRequest> findOpenMatching(Collection<ServiceCategory> categories, String city,
+                                          Collection<String> serviceIds);
 
     /**
      * Ecrit atomiquement sur la demande si elle est encore OPEN et compatible, afin que l'acceptation
      * et l'annulation concurrentes ne puissent pas manquer une offre tardive.
      * Vide si la demande n'existe pas ou n'est pas eligible.
      */
-    Optional<ServiceRequest> touchIfOpenMatching(String id, Collection<ServiceCategory> categories, String city);
+    Optional<ServiceRequest> touchIfOpenMatching(String id, Collection<ServiceCategory> categories, String city,
+                                                 Collection<String> serviceIds);
 
     /** Transition atomique de statut : true si la demande etait bien dans le statut attendu. */
     boolean changeStatus(String id, RequestStatus expected, RequestStatus target);

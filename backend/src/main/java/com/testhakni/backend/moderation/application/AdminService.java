@@ -102,6 +102,8 @@ public class AdminService {
             reviews.setHidden(id, !body.enabled());
         }
         audit(actor, type.name(), id, body.enabled() ? "VISIBLE" : "HIDDEN", body.reason());
+        // Retirer un contenu signale regle ses signalements : ils ne restent pas « ouverts »
+        if (!body.enabled()) reports.resolveOpenForTarget(type, id, actor, body.reason().trim());
         notifications.send(recipient, "MODERATION", id, "Décision de modération : " + body.reason().trim());
     }
 
