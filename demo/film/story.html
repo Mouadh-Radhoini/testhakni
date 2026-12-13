@@ -13,7 +13,7 @@
   .abs { position: absolute; }
   .tag { position: absolute; left: 96px; bottom: 96px; display: flex; align-items: center; gap: 18px; padding: 16px 34px 16px 16px;
     border-radius: 999px; background: #0f5e4f; color: #fff; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
-  .tag img { width: 64px; height: 64px; border-radius: 50%; border: 3px solid #fff; }
+  .tag img, .tag svg.pt { width: 64px; height: 64px; border-radius: 50%; border: 3px solid #fff; }
   .tag b { font-size: 38px; font-weight: 800; letter-spacing: -.5px; display: block; line-height: 1.1; }
   .tag span { font-size: 24px; font-weight: 600; opacity: .85; }
   .bubble { position: absolute; background: #fff; color: #10231f; font-size: 40px; font-weight: 700; line-height: 1.25;
@@ -27,7 +27,7 @@
   .phone video { width: 390px; height: 844px; display: block; }
   .phone .notch { position: absolute; top: 30px; left: 50%; width: 120px; height: 32px; margin-left: -60px; border-radius: 20px; background: #111; z-index: 2; }
   .who { position: absolute; display: flex; align-items: center; gap: 20px; }
-  .who img { width: 92px; height: 92px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+  .who img, .who svg.pt { width: 92px; height: 92px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
   .who b { display: block; font-size: 44px; font-weight: 800; color: #10231f; letter-spacing: -.5px; }
   .who span { font-size: 28px; font-weight: 600; color: #0f5e4f; }
 </style>
@@ -91,7 +91,7 @@
     <svg id="yPerson" class="abs" style="left:1050px;top:120px" width="520" height="900" viewBox="-110 0 520 900"></svg>
   </div>
   <div class="bubble right" id="yBubble" style="left:620px;top:150px">I need a plumber, today.<br>But who can I trust?</div>
-  <div class="tag" id="yTag"><img src="../../demo/assets/yasmine.png"><div><b>Yasmine</b><span>Customer</span></div></div>
+  <div class="tag" id="yTag"><svg class="pt" data-who="y" data-bg="#f2a33a" viewBox="84 20 160 160"></svg><div><b>Yasmine</b><span>Customer</span></div></div>
 </section>
 
 <!-- 3. Nizar -->
@@ -131,19 +131,19 @@
     </svg>
     <svg id="nPerson" class="abs" style="left:1150px;top:120px" width="520" height="900" viewBox="-110 0 520 900"></svg>
   </div>
-  <div class="bubble right" id="nBubble" style="left:760px;top:150px">I do great work.<br>I just need more clients near me.</div>
-  <div class="tag" id="nTag"><img src="../../demo/assets/nizar.png"><div><b>Nizar</b><span>Plumber · Provider</span></div></div>
+  <div class="bubble right" id="nBubble" style="left:540px;top:120px">I do great work.<br>I just need more clients near me.</div>
+  <div class="tag" id="nTag"><svg class="pt" data-who="n" data-bg="#0f5e4f" viewBox="84 20 160 160"></svg><div><b>Nizar</b><span>Plumber · Provider</span></div></div>
 </section>
 
 <!-- 4. Les deux telephones -->
 <section class="scene" id="phones" style="background:linear-gradient(90deg,#fdf1dd 0 50%,#e3f1ed 50% 100%)">
   <div id="pZoom" class="abs" style="inset:0">
     <div id="pLeft" class="abs" style="left:0;top:0;width:960px;height:1080px">
-      <div class="who" style="left:265px;top:40px;width:430px;justify-content:center"><img src="../../demo/assets/yasmine.png"><div><b>Yasmine</b><span>needs a plumber</span></div></div>
+      <div class="who" style="left:265px;top:40px;width:430px;justify-content:center"><svg class="pt" data-who="y" data-bg="#f2a33a" viewBox="84 20 160 160"></svg><div><b>Yasmine</b><span>needs a plumber</span></div></div>
       <div class="phone" style="left:265px;top:170px;transform:scale(.95);transform-origin:50% 0"><div class="screen"><video id="vY" src="../../videos/final/story/phone-yasmine.mp4" muted preload="auto"></video></div></div>
     </div>
     <div id="pRight" class="abs" style="left:960px;top:0;width:960px;height:1080px">
-      <div class="who" style="left:265px;top:40px;width:430px;justify-content:center"><img src="../../demo/assets/nizar.png"><div><b>Nizar</b><span>offers his services</span></div></div>
+      <div class="who" style="left:265px;top:40px;width:430px;justify-content:center"><svg class="pt" data-who="n" data-bg="#0f5e4f" viewBox="84 20 160 160"></svg><div><b>Nizar</b><span>offers his services</span></div></div>
       <div class="phone" style="left:265px;top:170px;transform:scale(.95);transform-origin:50% 0"><div class="screen"><video id="vN" src="../../videos/final/story/phone-nizar.mp4" muted preload="auto"></video></div></div>
     </div>
   </div>
@@ -161,6 +161,7 @@
   </div>
 </section>
 
+<script src="people.js"></script>
 <script>
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = (t0, t1, t) => { const x = clamp((t - t0) / (t1 - t0)); return x * x * (3 - 2 * x); };
@@ -169,44 +170,7 @@ const $ = (id) => document.getElementById(id);
 const show = (el, t0, t, dy = 30, d = .5) => { const p = ease(t0, t0 + d, t); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; };
 const pop = (el, t0, t, d = .45) => { const p = back(t0, t0 + d, t); el.style.opacity = clamp((t - t0) / .2); el.style.transform = `scale(${t < t0 ? .6 : .6 + .4 * p})`; };
 
-/* Personnage plat. mood : worried | neutral | happy. arm : 0 bras baisse, 1 telephone leve. */
-function person(o) {
-  const brows = { worried: 'M112 140l26 -10M188 130l26 10', neutral: 'M114 134h24M188 134h24', happy: 'M112 132q13 -10 26 0M188 132q13 -10 26 0' }[o.mood];
-  const mouth = { worried: '<ellipse cx="163" cy="200" rx="13" ry="10" fill="#7a3e2b"/>', neutral: '<path d="M146 200h34" stroke="#7a3e2b" stroke-width="7" stroke-linecap="round"/>',
-    happy: '<path d="M140 192q23 24 46 0" fill="none" stroke="#7a3e2b" stroke-width="8" stroke-linecap="round"/>' }[o.mood];
-  const hair = o.long
-    ? `<path d="M88 170c-12-104 30-140 76-140 50 0 88 38 76 140 6 60 0 110-18 140l-10-150c-16-34-56-52-96-46-12 40-16 90-14 196-22-26-26-90-14-140Z" fill="${o.hair}"/>`
-    : `<path d="M96 160c-8-80 34-118 68-118 46 0 82 34 72 118-10-34-32-58-72-60-40 0-58 24-68 60Z" fill="${o.hair}"/>`;
-  const beard = o.beard ? `<path d="M104 190q60 70 120 0q-4 56-60 62q-56-6-60-62Z" fill="${o.hair}" opacity=".92"/>` : '';
-  // bras droit : avant-bras qui remonte le telephone devant la poitrine (pivot au coude 258,420)
-  const fa = -172 * o.arm, ph = 172 * o.arm, look = 5 * o.arm;
-  const overalls = o.overalls ? `<path d="M118 320h92v130h-92Z" fill="${o.overalls}"/><path d="M118 320l-10-34M210 320l10-34" stroke="${o.overalls}" stroke-width="16"/>` : '';
-  return `
-  <ellipse cx="164" cy="872" rx="130" ry="16" fill="rgba(0,0,0,.12)"/>
-  <rect x="112" y="520" width="50" height="330" rx="22" fill="${o.legs}"/><rect x="168" y="520" width="50" height="330" rx="22" fill="${o.legs}"/>
-  <ellipse cx="132" cy="856" rx="44" ry="20" fill="${o.shoes}"/><ellipse cx="200" cy="856" rx="44" ry="20" fill="${o.shoes}"/>
-  <path d="M94 300q70-40 140 0l14 240H80Z" fill="${o.top}"/>${overalls}
-  <path d="M96 300q-26 10-28 60l-8 160" fill="none" stroke="${o.top}" stroke-width="40" stroke-linecap="round"/>
-  <circle cx="60" cy="530" r="22" fill="${o.skin}"/>
-  <rect x="142" y="236" width="44" height="60" rx="16" fill="${o.skin}"/>
-  <ellipse cx="164" cy="164" rx="76" ry="88" fill="${o.skin}"/>
-  ${hair}${beard}
-  <circle cx="${138 + look}" cy="${166 + look}" r="8" fill="#2b2b2b"/><circle cx="${190 + look}" cy="${166 + look}" r="8" fill="#2b2b2b"/>
-  <path d="${brows}" stroke="${o.hair}" stroke-width="7" stroke-linecap="round" fill="none"/>
-  ${mouth}
-  <path d="M236 300q22 12 22 60v60" fill="none" stroke="${o.top}" stroke-width="40" stroke-linecap="round"/>
-  <g transform="rotate(${fa} 258 420)">
-    <path d="M258 420l6 100" fill="none" stroke="${o.top}" stroke-width="38" stroke-linecap="round"/>
-    <g transform="translate(266 528) rotate(${ph})">
-      <circle r="22" fill="${o.skin}"/>
-      <g opacity="${o.arm > .05 ? 1 : 0}"><rect x="-30" y="-70" width="60" height="108" rx="11" fill="#111"/><rect x="-25" y="-64" width="50" height="92" rx="7" fill="#e3f1ed"/>
-      <rect x="-18" y="-50" width="36" height="9" rx="4" fill="#0f5e4f"/><rect x="-18" y="-34" width="26" height="7" rx="3" fill="#f2a33a"/></g>
-      <circle r="18" cx="-6" cy="10" fill="${o.skin}"/>
-    </g>
-  </g>`;
-}
-const Y = { skin: '#e8b896', hair: '#3a2418', long: true, top: '#0f5e4f', legs: '#26343a', shoes: '#f2a33a' };
-const N = { skin: '#d9a27c', hair: '#2b1d16', beard: true, top: '#f2a33a', overalls: '#0f5e4f', legs: '#0f5e4f', shoes: '#26343a' };
+const Y = { ...YASMINE }, N = { ...NIZAR };
 
 /* gouttes de l'accroche */
 const DROP_T = [0.5, 1.7, 2.9, 4.1, 5.3, 6.5];
@@ -263,6 +227,8 @@ const scenes = {
   },
 };
 
+document.querySelectorAll('svg.pt').forEach((el) => { const o = el.dataset.who === 'y' ? YASMINE : NIZAR;
+  el.innerHTML = `<rect x="84" y="20" width="160" height="160" fill="${el.dataset.bg}"/>` + person({ ...o, id: 'p' + o.id + Math.random().toString(36).slice(2, 6), mood: 'happy', arm: 0 }); });
 const scene = new URLSearchParams(location.search).get('scene') || 'hook';
 $(scene).classList.add('on');
 const videos = { phones: [['vY', -1.5], ['vN', -1.5]] };
