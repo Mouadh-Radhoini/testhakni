@@ -4,6 +4,20 @@
 
 > *Le bon professionnel, au coin de la rue.*
 
+**🌐 Démo en ligne : [testhakni.onrender.com](https://testhakni.onrender.com)**
+
+> Hébergement gratuit (Render) : si le site dort, la première page met environ **1 minute** à s'afficher, ensuite tout est rapide. Paiement en mode test Stripe uniquement : aucune vraie carte n'est débitée.
+
+![Page d'accueil de testehkni](docs/screenshots/accueil.png)
+
+| Client : mes demandes | Prestataire : demandes reçues |
+|---|---|
+| ![Demandes du client](docs/screenshots/demandes-client.png) | ![Demandes reçues par le prestataire](docs/screenshots/demandes-prestataire.png) |
+| **Réservations et paiement** | **Administration** |
+| ![Réservations](docs/screenshots/reservations.png) | ![Tableau de bord administrateur](docs/screenshots/admin.png) |
+| **Interface en arabe (droite à gauche)** | **Version mobile** |
+| ![Accueil en arabe](docs/screenshots/accueil-arabe.png) | <img src="docs/screenshots/mobile.png" alt="Version mobile" width="260"> |
+
 Le client cherche un service ou publie une demande. Les prestataires de sa ville lui envoient une offre avec un prix et une date. Le client accepte une offre, paie en ligne avec Stripe, échange avec le prestataire par messagerie, confirme la fin de l'intervention et laisse un avis. Les administrateurs modèrent les contenus et traitent les signalements.
 
 | Partie | Technologie | Dossier |
@@ -81,6 +95,8 @@ $env:API_PORT = "8082"; npm start                   # fenêtre frontend
 > Ne mets jamais une clé Stripe, un `JWT_SECRET` ou un mot de passe de base dans un fichier suivi par git. Ils passent par les variables d'environnement.
 
 ## Comptes de démonstration
+
+> ⚠️ Ces comptes et mots de passe servent **uniquement en local**. Ils n'existent pas avec ces mots de passe sur le site en ligne : pour l'essayer, crée ton propre compte depuis la page d'inscription.
 
 Au premier démarrage sur une base vide, le profil `dev` crée ces comptes (mot de passe `Password123!`) :
 
